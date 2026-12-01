@@ -1,0 +1,40 @@
+# Centralized configuration for the Hospitality Feature Selection platform
+seed: 42
+
+data:
+  n_samples: 15000
+  target_positive_rate: 0.36   # calibrated intercept hits this cancel rate
+  val_size: 0.20
+  test_size: 0.20
+
+hardware:
+  prefer_gpu: true             # falls back to CPU automatically if CUDA is unavailable
+
+downstream:                    # classifier trained on every selected subset
+  n_estimators: 250
+  max_depth: 5
+  learning_rate: 0.06
+  latency_repeats: 40
+
+risk_tiers:
+  low_below: 0.33
+  high_from: 0.66
+
+selectors:
+  variance_collinearity: {var_threshold: 0.01, corr_threshold: 0.90, near_constant_freq: 0.995}
+  statistical: {top_k: 15}
+  rfecv: {cv: 3, step: 2, min_features: 5, n_estimators: 80}
+  sequential: {n_features: 12, pool_size: 25, cv: 3}
+  linear: {cv: 3, n_cs: 10}
+  tree: {cumulative_mass: 0.95, n_estimators: 200}
+  group_lasso: {lam: 0.01, hidden: 64, epochs: 60, lr: 0.003, batch_size: 512, rel_threshold: 0.10, deep_decay: 0.005}
+  permutation: {n_splits: 5, n_repeats: 15, k_sigma: 1.5}
+  boruta: {n_trials: 30, alpha: 0.05, n_estimators: 120}
+  shap_rfe: {drop_fraction: 0.2, tolerance: 0.002}
+  consensus: {embedded_top_k: 20, boruta_trials: 30}
+
+api:
+  host: 127.0.0.1
+  port: 5000
+ui:
+  port: 8501

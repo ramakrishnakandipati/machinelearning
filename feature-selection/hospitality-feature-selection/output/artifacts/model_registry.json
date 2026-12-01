@@ -1,0 +1,8 @@
+{
+ "baseline": "full_baseline",
+ "consensus": "consensus_funnel",
+ "filter": "variance_collinearity_spearman",
+ "wrapper": "rfecv_xgb",
+ "embedded": "xgb_cover",
+ "hybrid": "shap_rfe"
+}

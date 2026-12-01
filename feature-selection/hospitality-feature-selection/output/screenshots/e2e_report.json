@@ -1,0 +1,16 @@
+{
+  "screenshots": [
+    "01_swagger_ui_overview.png",
+    "02_swagger_health_executed.png",
+    "03_swagger_predict_schema.png",
+    "04_streamlit_tab1_data_leakage.png",
+    "05_streamlit_tab2_filter_run.png",
+    "06_streamlit_tab2_boruta_run.png",
+    "07_streamlit_tab2_group_lasso_run.png",
+    "08_streamlit_tab3_benchmark_consensus.png",
+    "09_streamlit_tab4_what_if.png",
+    "10_streamlit_tab5_api_telemetry.png"
+  ],
+  "problems": [],
+  "ok": true
+}

@@ -1,6 +1,6 @@
 # Hospitality Feature Selection & Predictive Modeling Platform
 
-GPU-accelerated benchmark of **19 feature-selection methods** across the four paradigms (filter, wrapper, embedded, hybrid/permutation) on a synthetic **hotel booking-cancellation** dataset with deliberately planted traps. It ships a Flask REST API with Swagger, a 5-tab Streamlit app, pytest tests and Playwright end-to-end verification.
+GPU-accelerated benchmark of **19 feature-selection methods** across the four paradigms (filter, wrapper, embedded, hybrid/permutation) on a synthetic **hotel booking-cancellation** dataset with deliberately planted traps. It ships a Flask REST API with Swagger, a 6-tab Streamlit app, pytest tests and Playwright end-to-end verification.
 
 Verified on an RTX 3090 (CUDA 13.2, torch 2.15, XGBoost 3.4). Without CUDA everything falls back to CPU automatically.
 
@@ -15,6 +15,7 @@ python -m src.api.app                       # Flask API  -> http://127.0.0.1:500
 streamlit run src/ui/streamlit_app.py       # UI         -> http://localhost:8501
 
 pytest tests/test_selectors.py tests/test_api.py -v
+python -m src.flows                         # (re)build per-stage flow metrics (also run by the orchestrator)
 python tests/verify_e2e.py                  # starts both servers, drives them, saves screenshots
 ```
 
@@ -78,6 +79,35 @@ True drivers include a non-linear `lead_time_days` × `deposit_type` interaction
 
 Takeaways: impurity/split-count and L1 selectors keep all four noise features; Boruta and OOF permutation reject every noise and zero-variance feature while keeping AUC within ~0.5 pt of the full model with 44–59 % fewer features. The two "traps kept" for Boruta and the funnel are the collinear ADR pair, which carries real signal. Differences of a few thousandths of AUC are within noise on a single split.
 
+## End-to-end flows (Streamlit tab 6, `src/flows.py`)
+
+Every flow runs **Data → Split → Preprocess → Feature selection → Validation model → Test & serving** and reports metrics at each stage. Each paradigm has 2–3 example methods, and each flow scores three example bookings (risky / typical / safe) through its own final model.
+
+| Paradigm | Example flows | Stage-level detail shown |
+|---|---|---|
+| Filter | `variance_collinearity_pearson`, `anova_f` | features + val AUC after variance filter, then after collinearity pruning |
+| Wrapper | `rfecv_xgb`, `sfs_forward` | CV-chosen optimum / forward-selected subset |
+| Embedded | `lasso_l1`, `group_lasso_mlp` | selected subset, runtime, device |
+| Hybrid | `permutation_oof`, `boruta`, `consensus_funnel` | funnel: 32 → 28 → 20 → 17 features with val AUC at each stage |
+
+Per-stage metrics: rows, cancel rate and planted traps (data); train/val/test sizes and disjointness (split); encoded feature count (preprocess); selected / dropped / traps dropped / runtime / device (selection); validation ROC-AUC, PR-AUC, log-loss; test ROC-AUC, PR-AUC, Brier, latency and delta vs the full-feature baseline (test & serving). The overall table and charts compare all flows with the baseline. Values are written to `output/artifacts/flow_metrics.json`.
+
+Overall (test split; baseline = 32 features, ROC-AUC 0.7413):
+
+| Flow | Features | Val AUC | Test AUC | Δ vs baseline | Latency gain | Traps kept |
+|---|---|---|---|---|---|---|
+| variance_collinearity_pearson | 28 | 0.7548 | 0.7427 | +0.0014 | 4.5 % | 6 |
+| anova_f | 15 | 0.7391 | 0.7292 | −0.0121 | 27.2 % | 2 |
+| rfecv_xgb | 24 | 0.7552 | 0.7420 | +0.0007 | 12.2 % | 6 |
+| sfs_forward | 12 | 0.7233 | 0.7142 | −0.0271 | 31.7 % | 2 |
+| lasso_l1 | 26 | 0.7566 | 0.7434 | +0.0021 | 8.5 % | 6 |
+| group_lasso_mlp | 23 | 0.7569 | 0.7422 | +0.0009 | 13.2 % | 2 |
+| permutation_oof | 13 | 0.7481 | 0.7370 | −0.0043 | 26.6 % | 1 |
+| boruta | 18 | 0.7537 | 0.7409 | −0.0004 | 20.2 % | 2 |
+| consensus_funnel | 17 | 0.7567 | 0.7396 | −0.0017 | 21.5 % | 2 |
+
+Latency figures are single-row CPU timings of about 0.5–0.7 ms and noisy, so treat the gain column as indicative only.
+
 ## REST API (`/apidocs/`)
 
 | Endpoint | Purpose |
@@ -101,8 +131,13 @@ Structured JSONL logs: `output/logs/pipeline.jsonl`, `output/logs/api_requests.j
 - Tab 3 [Benchmark & Jaccard](output/screenshots/08_streamlit_tab3_benchmark_consensus.png)
 - Tab 4 [What-if simulator](output/screenshots/09_streamlit_tab4_what_if.png)
 - Tab 5 [API explorer & telemetry](output/screenshots/10_streamlit_tab5_api_telemetry.png)
+- Tab 6 End-to-end flows: [filter](output/screenshots/11_streamlit_tab6_flow_filter.png) · [wrapper](output/screenshots/12_streamlit_tab6_flow_wrapper.png) · [embedded](output/screenshots/13_streamlit_tab6_flow_embedded.png) · [hybrid](output/screenshots/14_streamlit_tab6_flow_hybrid.png)
+
+![Hybrid flows](output/screenshots/14_streamlit_tab6_flow_hybrid.png)
 
 ## Notes and limitations
+
+- Flow metrics (val/test AUC, latency) are recomputed by `python -m src.flows`, so they can differ from the benchmark CSV in the last decimals only through GPU nondeterminism and timing noise.
 
 - LightGBM pip wheels are CPU-only, so `device_used` reports `cpu` for LightGBM; XGBoost and the PyTorch Group-Lasso run on CUDA. cuML is optional and not required.
 - Sequential forward/backward selection uses a logistic-regression base model on a mutual-information pre-screened pool of 25 features to stay tractable; it therefore cannot see the non-linear interaction.

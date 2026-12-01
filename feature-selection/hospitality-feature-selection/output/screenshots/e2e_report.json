@@ -9,7 +9,11 @@
     "07_streamlit_tab2_group_lasso_run.png",
     "08_streamlit_tab3_benchmark_consensus.png",
     "09_streamlit_tab4_what_if.png",
-    "10_streamlit_tab5_api_telemetry.png"
+    "10_streamlit_tab5_api_telemetry.png",
+    "11_streamlit_tab6_flow_filter.png",
+    "12_streamlit_tab6_flow_wrapper.png",
+    "13_streamlit_tab6_flow_embedded.png",
+    "14_streamlit_tab6_flow_hybrid.png"
   ],
   "problems": [],
   "ok": true

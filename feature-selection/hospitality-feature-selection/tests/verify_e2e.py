@@ -153,6 +153,15 @@ def main() -> int:
             page.wait_for_selector("text=HTTP 200", timeout=60000)
             check_no_streamlit_errors(page, "tab5")
             shot(page, "10_streamlit_tab5_api_telemetry.png")
+            open_tab(page, 6, "End-to-end flows")
+            page.set_viewport_size({"width": 1600, "height": 3400})
+            for i, par in enumerate(["filter", "wrapper", "embedded", "hybrid"]):
+                page.locator('[data-testid="stRadio"]:visible label', has_text=par).first.click()
+                settle(page, 1500)
+                page.get_by_text("Overall metrics (all example flows vs baseline)").first.wait_for(state="visible", timeout=60000)
+                page.wait_for_timeout(1500)
+                check_no_streamlit_errors(page, f"tab6-{par}")
+                shot(page, f"{11 + i}_streamlit_tab6_flow_{par}.png")
             browser.close()
     finally:
         for proc in (ui, api):

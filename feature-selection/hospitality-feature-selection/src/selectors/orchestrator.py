@@ -256,6 +256,8 @@ def run_pipeline(n_samples: int | None = None, methods: list[str] | None = None)
     json.dump({"hardware": hw, "n_encoded_features": n_total, "n_samples": len(df),
                "positive_rate": float(df[TARGET].mean())}, open(ARTIFACT_DIR / "run_meta.json", "w"), indent=1)
     log_event(logger, "pipeline_done", registry=registry, n_methods=len(results))
+    from ..flows import compute_flow_metrics    # per-stage / overall flow metrics for the UI
+    compute_flow_metrics()
     return table
 
 

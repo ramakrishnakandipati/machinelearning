@@ -63,6 +63,12 @@ def load_artifacts() -> dict | None:
     }
 
 
+@st.cache_data(show_spinner=False)
+def load_flows() -> dict | None:
+    path = ARTIFACT_DIR / "flow_metrics.json"
+    return json.loads(path.read_text()) if path.exists() else None
+
+
 @st.cache_resource(show_spinner=False)
 def load_model(name: str) -> ModelBundle:
     return load_bundle(name)
@@ -101,7 +107,8 @@ if arts is None:
     st.error("No precomputed artifacts found. Run `python -m src.selectors.orchestrator` first.")
 
 tabs = st.tabs(["1 · Data & Leakage Diagnostics", "2 · Feature Selection Lab",
-                "3 · Benchmark & Consensus", "4 · Propensity & What-If", "5 · API Explorer & Telemetry"])
+                "3 · Benchmark & Consensus", "4 · Propensity & What-If", "5 · API Explorer & Telemetry",
+                "6 · End-to-End Flows"])
 
 # ----------------------------------------------------------------------------- tab 1
 with tabs[0]:
@@ -427,3 +434,108 @@ with tabs[4]:
 
     _frag = st.fragment(run_every=3)(_logs) if auto else st.fragment(_logs)
     _frag()
+
+# ----------------------------------------------------------------------------- tab 6
+with tabs[5]:
+    st.subheader("End-to-end flows: data → split → preprocess → selection → validation → test & serving")
+    fl = load_flows()
+    if fl is None:
+        st.info("Run `python -m src.flows` (or the orchestrator) to generate flow metrics.")
+    else:
+        d, base = fl["data"], fl["baseline"]
+        paradigm = st.radio("Paradigm", ["filter", "wrapper", "embedded", "hybrid"], horizontal=True,
+                            key="flow_paradigm")
+        flows = [f for f in fl["flows"] if f["paradigm"] == paradigm]
+        st.caption(f"{len(flows)} example flows for **{paradigm}** · full-feature baseline: "
+                   f"{base['n_features']} features, test ROC-AUC {base['test']['roc_auc']:.4f}")
+
+        def fmt(v: float, n: int = 4) -> str:
+            return f"{v:.{n}f}"
+
+        for f in flows:
+            s, v, te, ov = f["selection"], f["val"], f["test"], f["overall"]
+            with st.container(border=True):
+                st.markdown(f"### {METHOD_CATALOG[f['method']]['label']}  \n`{f['method']}`")
+                c = st.columns(6)
+                with c[0]:
+                    st.markdown("**① Data**")
+                    st.metric("Rows", f"{d['rows']:,}")
+                    st.caption(f"{d['raw_features']} raw cols · {d['cancel_rate']:.1%} cancel · {d['planted_traps']} traps")
+                with c[1]:
+                    st.markdown("**② Split**")
+                    st.metric("Train rows", f"{d['train_rows']:,}")
+                    st.caption(f"val {d['val_rows']:,} · test {d['test_rows']:,} · stratified · "
+                               f"disjoint {'✅' if d['disjoint'] else '❌'}")
+                with c[2]:
+                    st.markdown("**③ Preprocess**")
+                    st.metric("Encoded features", d["encoded_features"])
+                    st.caption("fit on train only")
+                with c[3]:
+                    st.markdown("**④ Selection**")
+                    st.metric("Selected", f"{s['n_selected']} / {d['encoded_features']}",
+                              f"-{s['reduction_pct']}% dims", delta_color="off")
+                    st.caption(f"{s['runtime_sec']:.2f}s · {s['device'].upper()} · "
+                               f"traps dropped {s['traps_dropped']}/{d['planted_traps']}")
+                with c[4]:
+                    st.markdown("**⑤ Validation model**")
+                    st.metric("Val ROC-AUC", fmt(v["roc_auc"]))
+                    st.caption(f"PR-AUC {fmt(v['pr_auc'])} · LogLoss {fmt(v['log_loss'])}")
+                with c[5]:
+                    st.markdown("**⑥ Test & serving**")
+                    st.metric("Test ROC-AUC", fmt(te["roc_auc"]), f"{ov['delta_auc_vs_baseline']:+.4f} vs baseline")
+                    st.caption(f"PR-AUC {fmt(te['pr_auc'])} · Brier {fmt(te['brier_score'])} · "
+                               f"{te['inference_latency_ms']:.2f} ms")
+
+                a, b = st.columns([3, 2])
+                with a:
+                    sub = pd.DataFrame(f["substages"])
+                    fig = go.Figure()
+                    fig.add_bar(x=sub["name"], y=sub["n_features"], name="# features", marker_color="#93c5fd",
+                                text=sub["n_features"], yaxis="y")
+                    fig.add_scatter(x=sub["name"], y=sub["val_roc_auc"], name="val ROC-AUC", yaxis="y2",
+                                    mode="lines+markers", line=dict(color="#dc2626"))
+                    fig.update_layout(title="Metrics at each selection step", height=330,
+                                      margin=dict(l=0, r=0, t=40, b=0), yaxis=dict(title="features"),
+                                      yaxis2=dict(overlaying="y", side="right", title="val AUC"),
+                                      legend=dict(orientation="h", y=-0.35))
+                    st.plotly_chart(fig, width="stretch", key=f"sub_{f['method']}")
+                with b:
+                    st.markdown("**Example bookings through this flow**")
+                    ex = pd.DataFrame([{"booking": e["name"], "P(cancel)": e["probability"], "tier": e["risk_tier"],
+                                        "top drivers": ", ".join(e["top_features"])} for e in f["examples"]])
+                    st.dataframe(ex, hide_index=True, width="stretch")
+                    st.caption(f"Traps retained: {', '.join(s['traps_kept']) or 'none'}")
+
+        st.markdown("### Overall metrics (all example flows vs baseline)")
+        rows = [{"paradigm": "baseline", "method": BASELINE, "features": base["n_features"],
+                 "val_auc": base["val"]["roc_auc"], "test_auc": base["test"]["roc_auc"],
+                 "test_pr_auc": base["test"]["pr_auc"], "test_logloss": base["test"]["log_loss"],
+                 "Δauc_vs_base": 0.0, "latency_ms": base["test"]["inference_latency_ms"],
+                 "latency_gain_%": 0.0, "traps_kept": len(TRAPS), "runtime_s": 0.0}]
+        for f in fl["flows"]:
+            rows.append({"paradigm": f["paradigm"], "method": f["method"], "features": f["selection"]["n_selected"],
+                         "val_auc": f["val"]["roc_auc"], "test_auc": f["test"]["roc_auc"],
+                         "test_pr_auc": f["test"]["pr_auc"], "test_logloss": f["test"]["log_loss"],
+                         "Δauc_vs_base": f["overall"]["delta_auc_vs_baseline"],
+                         "latency_ms": f["test"]["inference_latency_ms"],
+                         "latency_gain_%": f["overall"]["latency_gain_pct"],
+                         "traps_kept": len(f["selection"]["traps_kept"]), "runtime_s": f["selection"]["runtime_sec"]})
+        ovt = pd.DataFrame(rows)
+        fmts = {c: "{:.4f}" for c in ["val_auc", "test_auc", "test_pr_auc", "test_logloss", "Δauc_vs_base"]}
+        fmts.update({"latency_ms": "{:.2f}", "latency_gain_%": "{:.1f}", "runtime_s": "{:.2f}"})
+        st.dataframe(ovt.style.format(fmts), hide_index=True, width="stretch")
+        o1, o2 = st.columns(2)
+        with o1:
+            figo = px.scatter(ovt, x="features", y="test_auc", color="paradigm", symbol="paradigm", text="method",
+                              size="traps_kept", size_max=24,
+                              title="Overall: features vs test ROC-AUC (bubble = traps kept)",
+                              color_discrete_map=CAT_COLORS, height=430)
+            figo.update_traces(textposition="top center", textfont_size=9)
+            st.plotly_chart(figo, width="stretch", key="overall_scatter")
+        with o2:
+            figt = px.bar(ovt[ovt.paradigm != "baseline"], x="method", y="traps_kept", color="paradigm",
+                          color_discrete_map=CAT_COLORS,
+                          title=f"Planted traps still selected (of {d['planted_traps']}; lower is better)", height=430)
+            st.plotly_chart(figt, width="stretch", key="overall_traps")
+        gap = max(abs(f["overall"]["val_test_gap"]) for f in fl["flows"])
+        st.caption(f"Largest validation–test ROC-AUC gap across flows: {gap:.3f}.")

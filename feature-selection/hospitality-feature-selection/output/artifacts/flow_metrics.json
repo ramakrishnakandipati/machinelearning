@@ -1,0 +1,1040 @@
+{
+ "data": {
+  "rows": 15000,
+  "raw_features": 25,
+  "encoded_features": 32,
+  "cancel_rate": 0.35888888888888887,
+  "planted_traps": 8,
+  "train_rows": 9000,
+  "val_rows": 3000,
+  "test_rows": 3000,
+  "train_rate": 0.35888888888888887,
+  "val_rate": 0.3586666666666667,
+  "test_rate": 0.3586666666666667,
+  "disjoint": true
+ },
+ "baseline": {
+  "n_features": 32,
+  "val": {
+   "roc_auc": 0.7582498319022483,
+   "pr_auc": 0.6479141597702378,
+   "log_loss": 0.5524578094482422,
+   "brier_score": 0.18620800971984863,
+   "inference_latency_ms": 0.7427999807987362
+  },
+  "test": {
+   "roc_auc": 0.7413014243869263,
+   "pr_auc": 0.6311024823461472,
+   "log_loss": 0.5653956532478333,
+   "brier_score": 0.19132980704307556,
+   "inference_latency_ms": 0.6886500050313771
+  }
+ },
+ "examples": [
+  {
+   "name": "Risky: long-lead non-refundable OTA",
+   "booking": {
+    "lead_time_days": 220,
+    "adr_usd": 260,
+    "loyalty_tier": "None",
+    "deposit_type": "Non_Refundable",
+    "market_segment": "OTA_Booking",
+    "past_cancellations": 2
+   }
+  },
+  {
+   "name": "Typical: mid-lead direct, Silver",
+   "booking": {
+    "lead_time_days": 60,
+    "adr_usd": 150,
+    "loyalty_tier": "Silver",
+    "deposit_type": "Partial_Deposit",
+    "market_segment": "Direct_Web",
+    "past_cancellations": 1
+   }
+  },
+  {
+   "name": "Safe: short-lead corporate Platinum",
+   "booking": {
+    "lead_time_days": 7,
+    "adr_usd": 120,
+    "loyalty_tier": "Platinum",
+    "deposit_type": "No_Deposit",
+    "market_segment": "Corporate",
+    "past_cancellations": 0
+   }
+  }
+ ],
+ "flows": [
+  {
+   "paradigm": "filter",
+   "method": "variance_collinearity_pearson",
+   "selection": {
+    "n_selected": 28,
+    "n_dropped": 4,
+    "reduction_pct": 12.5,
+    "traps_kept": [
+     "adr_with_resort_fee",
+     "random_gaussian_noise_1",
+     "random_gaussian_noise_2",
+     "random_uniform_noise",
+     "session_hash_numeric",
+     "total_stay_revenue"
+    ],
+    "traps_dropped": 2,
+    "runtime_sec": 0.05109580000862479,
+    "device": "cpu"
+   },
+   "substages": [
+    {
+     "name": "input (all encoded features)",
+     "n_features": 32,
+     "val_roc_auc": 0.7582498319022483,
+     "traps_left": 8
+    },
+    {
+     "name": "after variance / near-constant filter",
+     "n_features": 30,
+     "val_roc_auc": 0.7564461623476493,
+     "traps_left": 6
+    },
+    {
+     "name": "after collinearity pruning (|\u03c1|>0.9)",
+     "n_features": 28,
+     "val_roc_auc": 0.7548014127939779,
+     "traps_left": 6
+    }
+   ],
+   "val": {
+    "roc_auc": 0.7548014127939779,
+    "pr_auc": 0.6453057949478651,
+    "log_loss": 0.5551496744155884,
+    "brier_score": 0.18747495114803314,
+    "inference_latency_ms": 0.6499000010080636
+   },
+   "test": {
+    "roc_auc": 0.7426824343645905,
+    "pr_auc": 0.6331696902494965,
+    "log_loss": 0.5641060471534729,
+    "brier_score": 0.1909346729516983,
+    "inference_latency_ms": 0.6575500010512769
+   },
+   "overall": {
+    "test_roc_auc": 0.7426824343645905,
+    "delta_auc_vs_baseline": 0.001381009977664216,
+    "delta_logloss_vs_baseline": -0.0012896060943603516,
+    "latency_gain_pct": 4.516082734753358,
+    "val_test_gap": 0.012118978429387472
+   },
+   "examples": [
+    {
+     "name": "Risky: long-lead non-refundable OTA",
+     "probability": 0.9918,
+     "risk_tier": "High",
+     "top_features": [
+      "cancellation_ratio",
+      "past_cancellations",
+      "adr_with_resort_fee"
+     ]
+    },
+    {
+     "name": "Typical: mid-lead direct, Silver",
+     "probability": 0.5991,
+     "risk_tier": "Medium",
+     "top_features": [
+      "cancellation_ratio",
+      "adr_with_resort_fee",
+      "market_segment"
+     ]
+    },
+    {
+     "name": "Safe: short-lead corporate Platinum",
+     "probability": 0.0621,
+     "risk_tier": "Low",
+     "top_features": [
+      "market_segment",
+      "loyalty_tier",
+      "lead_time_days"
+     ]
+    }
+   ],
+   "selected_features": [
+    "loyalty_tier",
+    "market_segment__Direct_Web",
+    "market_segment__Mobile_App",
+    "market_segment__OTA_Expedia",
+    "market_segment__OTA_Booking",
+    "market_segment__Corporate",
+    "market_segment__Group",
+    "deposit_type__No_Deposit",
+    "deposit_type__Non_Refundable",
+    "deposit_type__Partial_Deposit",
+    "lead_time_days",
+    "past_stays_12m",
+    "past_cancellations",
+    "cancellation_ratio",
+    "length_of_stay_nights",
+    "weekend_nights_ratio",
+    "booking_changes_count",
+    "special_requests_count",
+    "days_in_waiting_list",
+    "lifetime_spend_usd",
+    "adr_with_resort_fee",
+    "total_stay_revenue",
+    "session_hash_numeric",
+    "random_uniform_noise",
+    "random_gaussian_noise_1",
+    "random_gaussian_noise_2",
+    "is_repeated_guest",
+    "room_type_upgraded"
+   ]
+  },
+  {
+   "paradigm": "filter",
+   "method": "anova_f",
+   "selection": {
+    "n_selected": 15,
+    "n_dropped": 17,
+    "reduction_pct": 53.1,
+    "traps_kept": [
+     "adr_with_resort_fee",
+     "total_stay_revenue"
+    ],
+    "traps_dropped": 6,
+    "runtime_sec": 0.005184899957384914,
+    "device": "cpu"
+   },
+   "substages": [
+    {
+     "name": "input (all encoded features)",
+     "n_features": 32,
+     "val_roc_auc": 0.7582498319022483,
+     "traps_left": 8
+    },
+    {
+     "name": "after selection",
+     "n_features": 15,
+     "val_roc_auc": 0.7391475511828672,
+     "traps_left": 2
+    }
+   ],
+   "val": {
+    "roc_auc": 0.7391475511828672,
+    "pr_auc": 0.6284644547896697,
+    "log_loss": 0.568066418170929,
+    "brier_score": 0.1927914172410965,
+    "inference_latency_ms": 0.5149999924469739
+   },
+   "test": {
+    "roc_auc": 0.7291993523406162,
+    "pr_auc": 0.6258286606604014,
+    "log_loss": 0.5749132633209229,
+    "brier_score": 0.19429060816764832,
+    "inference_latency_ms": 0.5016499781049788
+   },
+   "overall": {
+    "test_roc_auc": 0.7291993523406162,
+    "delta_auc_vs_baseline": -0.012102072046310086,
+    "delta_logloss_vs_baseline": 0.0095176100730896,
+    "latency_gain_pct": 27.154581508770626,
+    "val_test_gap": 0.009948198842251066
+   },
+   "examples": [
+    {
+     "name": "Risky: long-lead non-refundable OTA",
+     "probability": 0.9883,
+     "risk_tier": "High",
+     "top_features": [
+      "lead_time_days",
+      "cancellation_ratio",
+      "adr_with_resort_fee"
+     ]
+    },
+    {
+     "name": "Typical: mid-lead direct, Silver",
+     "probability": 0.7138,
+     "risk_tier": "High",
+     "top_features": [
+      "cancellation_ratio",
+      "adr_with_resort_fee",
+      "days_since_last_stay"
+     ]
+    },
+    {
+     "name": "Safe: short-lead corporate Platinum",
+     "probability": 0.057,
+     "risk_tier": "Low",
+     "top_features": [
+      "market_segment",
+      "loyalty_tier",
+      "lead_time_days"
+     ]
+    }
+   ],
+   "selected_features": [
+    "loyalty_tier",
+    "market_segment__Direct_Web",
+    "market_segment__OTA_Booking",
+    "market_segment__Corporate",
+    "deposit_type__Non_Refundable",
+    "lead_time_days",
+    "adr_usd",
+    "past_stays_12m",
+    "past_cancellations",
+    "cancellation_ratio",
+    "booking_changes_count",
+    "days_since_last_stay",
+    "adr_with_resort_fee",
+    "total_stay_revenue",
+    "is_repeated_guest"
+   ]
+  },
+  {
+   "paradigm": "wrapper",
+   "method": "rfecv_xgb",
+   "selection": {
+    "n_selected": 24,
+    "n_dropped": 8,
+    "reduction_pct": 25.0,
+    "traps_kept": [
+     "adr_with_resort_fee",
+     "random_gaussian_noise_1",
+     "random_gaussian_noise_2",
+     "random_uniform_noise",
+     "session_hash_numeric",
+     "total_stay_revenue"
+    ],
+    "traps_dropped": 2,
+    "runtime_sec": 11.264029600017238,
+    "device": "cuda"
+   },
+   "substages": [
+    {
+     "name": "input (all encoded features)",
+     "n_features": 32,
+     "val_roc_auc": 0.7582498319022483,
+     "traps_left": 8
+    },
+    {
+     "name": "RFECV optimum (24 features, CV-chosen)",
+     "n_features": 24,
+     "val_roc_auc": 0.7552086151063846,
+     "traps_left": 6
+    }
+   ],
+   "val": {
+    "roc_auc": 0.7552086151063846,
+    "pr_auc": 0.640708079751693,
+    "log_loss": 0.5557193160057068,
+    "brier_score": 0.18762552738189697,
+    "inference_latency_ms": 0.610099988989532
+   },
+   "test": {
+    "roc_auc": 0.7420332292544188,
+    "pr_auc": 0.6291247913340574,
+    "log_loss": 0.5656366944313049,
+    "brier_score": 0.19132132828235626,
+    "inference_latency_ms": 0.604950007982552
+   },
+   "overall": {
+    "test_roc_auc": 0.7420332292544188,
+    "delta_auc_vs_baseline": 0.0007318048674925803,
+    "delta_logloss_vs_baseline": 0.0002410411834716797,
+    "latency_gain_pct": 12.154214250678963,
+    "val_test_gap": 0.01317538585196576
+   },
+   "examples": [
+    {
+     "name": "Risky: long-lead non-refundable OTA",
+     "probability": 0.9898,
+     "risk_tier": "High",
+     "top_features": [
+      "cancellation_ratio",
+      "past_cancellations",
+      "lead_time_days"
+     ]
+    },
+    {
+     "name": "Typical: mid-lead direct, Silver",
+     "probability": 0.5433,
+     "risk_tier": "Medium",
+     "top_features": [
+      "cancellation_ratio",
+      "market_segment",
+      "lifetime_spend_usd"
+     ]
+    },
+    {
+     "name": "Safe: short-lead corporate Platinum",
+     "probability": 0.0651,
+     "risk_tier": "Low",
+     "top_features": [
+      "market_segment",
+      "loyalty_tier",
+      "lead_time_days"
+     ]
+    }
+   ],
+   "selected_features": [
+    "loyalty_tier",
+    "market_segment__Direct_Web",
+    "market_segment__OTA_Expedia",
+    "market_segment__OTA_Booking",
+    "market_segment__Corporate",
+    "deposit_type__Non_Refundable",
+    "lead_time_days",
+    "adr_usd",
+    "past_stays_12m",
+    "past_cancellations",
+    "cancellation_ratio",
+    "weekend_nights_ratio",
+    "booking_changes_count",
+    "special_requests_count",
+    "days_in_waiting_list",
+    "days_since_last_stay",
+    "lifetime_spend_usd",
+    "adr_with_resort_fee",
+    "total_stay_revenue",
+    "session_hash_numeric",
+    "random_uniform_noise",
+    "random_gaussian_noise_1",
+    "random_gaussian_noise_2",
+    "room_type_upgraded"
+   ]
+  },
+  {
+   "paradigm": "wrapper",
+   "method": "sfs_forward",
+   "selection": {
+    "n_selected": 12,
+    "n_dropped": 20,
+    "reduction_pct": 62.5,
+    "traps_kept": [
+     "adr_with_resort_fee",
+     "total_stay_revenue"
+    ],
+    "traps_dropped": 6,
+    "runtime_sec": 10.041684600000735,
+    "device": "cpu"
+   },
+   "substages": [
+    {
+     "name": "input (all encoded features)",
+     "n_features": 32,
+     "val_roc_auc": 0.7582498319022483,
+     "traps_left": 8
+    },
+    {
+     "name": "after selection",
+     "n_features": 12,
+     "val_roc_auc": 0.7233236596619497,
+     "traps_left": 2
+    }
+   ],
+   "val": {
+    "roc_auc": 0.7233236596619497,
+    "pr_auc": 0.5907836067966712,
+    "log_loss": 0.5827741026878357,
+    "brier_score": 0.1988218128681183,
+    "inference_latency_ms": 0.47580001410096884
+   },
+   "test": {
+    "roc_auc": 0.7142176402167109,
+    "pr_auc": 0.5916818573414815,
+    "log_loss": 0.586648166179657,
+    "brier_score": 0.1999732255935669,
+    "inference_latency_ms": 0.4700499994214624
+   },
+   "overall": {
+    "test_roc_auc": 0.7142176402167109,
+    "delta_auc_vs_baseline": -0.027083784170215397,
+    "delta_logloss_vs_baseline": 0.02125251293182373,
+    "latency_gain_pct": 31.743266392621972,
+    "val_test_gap": 0.009106019445238811
+   },
+   "examples": [
+    {
+     "name": "Risky: long-lead non-refundable OTA",
+     "probability": 0.9702,
+     "risk_tier": "High",
+     "top_features": [
+      "adr_with_resort_fee",
+      "cancellation_ratio",
+      "past_cancellations"
+     ]
+    },
+    {
+     "name": "Typical: mid-lead direct, Silver",
+     "probability": 0.5438,
+     "risk_tier": "Medium",
+     "top_features": [
+      "cancellation_ratio",
+      "market_segment",
+      "adr_with_resort_fee"
+     ]
+    },
+    {
+     "name": "Safe: short-lead corporate Platinum",
+     "probability": 0.118,
+     "risk_tier": "Low",
+     "top_features": [
+      "loyalty_tier",
+      "market_segment",
+      "is_repeated_guest"
+     ]
+    }
+   ],
+   "selected_features": [
+    "loyalty_tier",
+    "market_segment__Mobile_App",
+    "market_segment__OTA_Expedia",
+    "market_segment__OTA_Booking",
+    "market_segment__Group",
+    "past_cancellations",
+    "cancellation_ratio",
+    "booking_changes_count",
+    "days_in_waiting_list",
+    "adr_with_resort_fee",
+    "total_stay_revenue",
+    "is_repeated_guest"
+   ]
+  },
+  {
+   "paradigm": "embedded",
+   "method": "lasso_l1",
+   "selection": {
+    "n_selected": 26,
+    "n_dropped": 6,
+    "reduction_pct": 18.8,
+    "traps_kept": [
+     "adr_with_resort_fee",
+     "random_gaussian_noise_1",
+     "random_gaussian_noise_2",
+     "random_uniform_noise",
+     "session_hash_numeric",
+     "total_stay_revenue"
+    ],
+    "traps_dropped": 2,
+    "runtime_sec": 11.055515600019135,
+    "device": "cpu"
+   },
+   "substages": [
+    {
+     "name": "input (all encoded features)",
+     "n_features": 32,
+     "val_roc_auc": 0.7582498319022483,
+     "traps_left": 8
+    },
+    {
+     "name": "after selection",
+     "n_features": 26,
+     "val_roc_auc": 0.7566099127437417,
+     "traps_left": 6
+    }
+   ],
+   "val": {
+    "roc_auc": 0.7566099127437417,
+    "pr_auc": 0.6454772612312636,
+    "log_loss": 0.5538114309310913,
+    "brier_score": 0.1867923140525818,
+    "inference_latency_ms": 0.6492000247817487
+   },
+   "test": {
+    "roc_auc": 0.7434461198401718,
+    "pr_auc": 0.6334138467543924,
+    "log_loss": 0.5644352436065674,
+    "brier_score": 0.19063740968704224,
+    "inference_latency_ms": 0.6301499961409718
+   },
+   "overall": {
+    "test_roc_auc": 0.7434461198401718,
+    "delta_auc_vs_baseline": 0.002144695453245582,
+    "delta_logloss_vs_baseline": -0.0009604096412658691,
+    "latency_gain_pct": 8.494882518404957,
+    "val_test_gap": 0.013163792903569838
+   },
+   "examples": [
+    {
+     "name": "Risky: long-lead non-refundable OTA",
+     "probability": 0.9885,
+     "risk_tier": "High",
+     "top_features": [
+      "cancellation_ratio",
+      "adr_with_resort_fee",
+      "past_cancellations"
+     ]
+    },
+    {
+     "name": "Typical: mid-lead direct, Silver",
+     "probability": 0.6555,
+     "risk_tier": "Medium",
+     "top_features": [
+      "cancellation_ratio",
+      "adr_with_resort_fee",
+      "market_segment"
+     ]
+    },
+    {
+     "name": "Safe: short-lead corporate Platinum",
+     "probability": 0.0795,
+     "risk_tier": "Low",
+     "top_features": [
+      "loyalty_tier",
+      "market_segment",
+      "days_since_last_stay"
+     ]
+    }
+   ],
+   "selected_features": [
+    "loyalty_tier",
+    "market_segment__Direct_Web",
+    "market_segment__Mobile_App",
+    "market_segment__OTA_Expedia",
+    "market_segment__OTA_Booking",
+    "market_segment__Corporate",
+    "market_segment__Group",
+    "deposit_type__Non_Refundable",
+    "deposit_type__Partial_Deposit",
+    "lead_time_days",
+    "past_stays_12m",
+    "past_cancellations",
+    "cancellation_ratio",
+    "weekend_nights_ratio",
+    "booking_changes_count",
+    "special_requests_count",
+    "days_in_waiting_list",
+    "days_since_last_stay",
+    "adr_with_resort_fee",
+    "total_stay_revenue",
+    "session_hash_numeric",
+    "random_uniform_noise",
+    "random_gaussian_noise_1",
+    "random_gaussian_noise_2",
+    "is_repeated_guest",
+    "room_type_upgraded"
+   ]
+  },
+  {
+   "paradigm": "embedded",
+   "method": "group_lasso_mlp",
+   "selection": {
+    "n_selected": 23,
+    "n_dropped": 9,
+    "reduction_pct": 28.1,
+    "traps_kept": [
+     "adr_with_resort_fee",
+     "total_stay_revenue"
+    ],
+    "traps_dropped": 6,
+    "runtime_sec": 21.698731100012083,
+    "device": "cuda"
+   },
+   "substages": [
+    {
+     "name": "input (all encoded features)",
+     "n_features": 32,
+     "val_roc_auc": 0.7582498319022483,
+     "traps_left": 8
+    },
+    {
+     "name": "after selection",
+     "n_features": 23,
+     "val_roc_auc": 0.7568808979124965,
+     "traps_left": 2
+    }
+   ],
+   "val": {
+    "roc_auc": 0.7568808979124965,
+    "pr_auc": 0.6461886166930149,
+    "log_loss": 0.5540581941604614,
+    "brier_score": 0.18627755343914032,
+    "inference_latency_ms": 0.610099988989532
+   },
+   "test": {
+    "roc_auc": 0.7421984287690608,
+    "pr_auc": 0.6308716223046018,
+    "log_loss": 0.5653778910636902,
+    "brier_score": 0.19146206974983215,
+    "inference_latency_ms": 0.5977500113658607
+   },
+   "overall": {
+    "test_roc_auc": 0.7421984287690608,
+    "delta_auc_vs_baseline": 0.0008970043821345808,
+    "delta_logloss_vs_baseline": -1.7762184143066406e-05,
+    "latency_gain_pct": 13.199737602757256,
+    "val_test_gap": 0.014682469143435628
+   },
+   "examples": [
+    {
+     "name": "Risky: long-lead non-refundable OTA",
+     "probability": 0.9885,
+     "risk_tier": "High",
+     "top_features": [
+      "adr_with_resort_fee",
+      "cancellation_ratio",
+      "lead_time_days"
+     ]
+    },
+    {
+     "name": "Typical: mid-lead direct, Silver",
+     "probability": 0.5358,
+     "risk_tier": "Medium",
+     "top_features": [
+      "cancellation_ratio",
+      "market_segment",
+      "days_since_last_stay"
+     ]
+    },
+    {
+     "name": "Safe: short-lead corporate Platinum",
+     "probability": 0.0765,
+     "risk_tier": "Low",
+     "top_features": [
+      "market_segment",
+      "loyalty_tier",
+      "lead_time_days"
+     ]
+    }
+   ],
+   "selected_features": [
+    "loyalty_tier",
+    "market_segment__Direct_Web",
+    "market_segment__Mobile_App",
+    "market_segment__OTA_Expedia",
+    "market_segment__OTA_Booking",
+    "market_segment__Corporate",
+    "market_segment__Group",
+    "deposit_type__No_Deposit",
+    "deposit_type__Non_Refundable",
+    "deposit_type__Partial_Deposit",
+    "lead_time_days",
+    "past_stays_12m",
+    "past_cancellations",
+    "cancellation_ratio",
+    "weekend_nights_ratio",
+    "booking_changes_count",
+    "special_requests_count",
+    "days_in_waiting_list",
+    "days_since_last_stay",
+    "adr_with_resort_fee",
+    "total_stay_revenue",
+    "is_repeated_guest",
+    "room_type_upgraded"
+   ]
+  },
+  {
+   "paradigm": "hybrid",
+   "method": "permutation_oof",
+   "selection": {
+    "n_selected": 13,
+    "n_dropped": 19,
+    "reduction_pct": 59.4,
+    "traps_kept": [
+     "adr_with_resort_fee"
+    ],
+    "traps_dropped": 7,
+    "runtime_sec": 17.1286068999907,
+    "device": "cuda"
+   },
+   "substages": [
+    {
+     "name": "input (all encoded features)",
+     "n_features": 32,
+     "val_roc_auc": 0.7582498319022483,
+     "traps_left": 8
+    },
+    {
+     "name": "after selection",
+     "n_features": 13,
+     "val_roc_auc": 0.7480847483170904,
+     "traps_left": 1
+    }
+   ],
+   "val": {
+    "roc_auc": 0.7480847483170904,
+    "pr_auc": 0.6332589760608999,
+    "log_loss": 0.5605888962745667,
+    "brier_score": 0.18955902755260468,
+    "inference_latency_ms": 0.5032999906688929
+   },
+   "test": {
+    "roc_auc": 0.7369927118997751,
+    "pr_auc": 0.6300566262600267,
+    "log_loss": 0.5686739683151245,
+    "brier_score": 0.19213080406188965,
+    "inference_latency_ms": 0.5055000074207783
+   },
+   "overall": {
+    "test_roc_auc": 0.7369927118997751,
+    "delta_auc_vs_baseline": -0.004308712487151145,
+    "delta_logloss_vs_baseline": 0.0032783150672912598,
+    "latency_gain_pct": 26.595512418859833,
+    "val_test_gap": 0.011092036417315265
+   },
+   "examples": [
+    {
+     "name": "Risky: long-lead non-refundable OTA",
+     "probability": 0.9879,
+     "risk_tier": "High",
+     "top_features": [
+      "cancellation_ratio",
+      "lead_time_days",
+      "adr_with_resort_fee"
+     ]
+    },
+    {
+     "name": "Typical: mid-lead direct, Silver",
+     "probability": 0.6008,
+     "risk_tier": "Medium",
+     "top_features": [
+      "cancellation_ratio",
+      "adr_with_resort_fee",
+      "market_segment"
+     ]
+    },
+    {
+     "name": "Safe: short-lead corporate Platinum",
+     "probability": 0.0656,
+     "risk_tier": "Low",
+     "top_features": [
+      "loyalty_tier",
+      "market_segment",
+      "lead_time_days"
+     ]
+    }
+   ],
+   "selected_features": [
+    "loyalty_tier",
+    "market_segment__Direct_Web",
+    "market_segment__OTA_Expedia",
+    "market_segment__OTA_Booking",
+    "market_segment__Corporate",
+    "deposit_type__Non_Refundable",
+    "lead_time_days",
+    "adr_usd",
+    "cancellation_ratio",
+    "booking_changes_count",
+    "special_requests_count",
+    "days_in_waiting_list",
+    "adr_with_resort_fee"
+   ]
+  },
+  {
+   "paradigm": "hybrid",
+   "method": "boruta",
+   "selection": {
+    "n_selected": 18,
+    "n_dropped": 14,
+    "reduction_pct": 43.8,
+    "traps_kept": [
+     "adr_with_resort_fee",
+     "total_stay_revenue"
+    ],
+    "traps_dropped": 6,
+    "runtime_sec": 8.721714799990878,
+    "device": "cuda"
+   },
+   "substages": [
+    {
+     "name": "input (all encoded features)",
+     "n_features": 32,
+     "val_roc_auc": 0.7582498319022483,
+     "traps_left": 8
+    },
+    {
+     "name": "after selection",
+     "n_features": 18,
+     "val_roc_auc": 0.7537242346721902,
+     "traps_left": 2
+    }
+   ],
+   "val": {
+    "roc_auc": 0.7537242346721902,
+    "pr_auc": 0.6390409285128157,
+    "log_loss": 0.5580742359161377,
+    "brier_score": 0.1882590800523758,
+    "inference_latency_ms": 0.5478999810293317
+   },
+   "test": {
+    "roc_auc": 0.7409149927737289,
+    "pr_auc": 0.6354755858055647,
+    "log_loss": 0.5650793313980103,
+    "brier_score": 0.19126847386360168,
+    "inference_latency_ms": 0.5497499951161444
+   },
+   "overall": {
+    "test_roc_auc": 0.7409149927737289,
+    "delta_auc_vs_baseline": -0.00038643161319740216,
+    "delta_logloss_vs_baseline": -0.00031632184982299805,
+    "latency_gain_pct": 20.169898918232633,
+    "val_test_gap": 0.012809241898461332
+   },
+   "examples": [
+    {
+     "name": "Risky: long-lead non-refundable OTA",
+     "probability": 0.9907,
+     "risk_tier": "High",
+     "top_features": [
+      "lead_time_days",
+      "cancellation_ratio",
+      "adr_with_resort_fee"
+     ]
+    },
+    {
+     "name": "Typical: mid-lead direct, Silver",
+     "probability": 0.5616,
+     "risk_tier": "Medium",
+     "top_features": [
+      "cancellation_ratio",
+      "adr_with_resort_fee",
+      "market_segment"
+     ]
+    },
+    {
+     "name": "Safe: short-lead corporate Platinum",
+     "probability": 0.0789,
+     "risk_tier": "Low",
+     "top_features": [
+      "market_segment",
+      "loyalty_tier",
+      "lead_time_days"
+     ]
+    }
+   ],
+   "selected_features": [
+    "loyalty_tier",
+    "market_segment__Direct_Web",
+    "market_segment__OTA_Expedia",
+    "market_segment__OTA_Booking",
+    "market_segment__Corporate",
+    "deposit_type__Non_Refundable",
+    "lead_time_days",
+    "adr_usd",
+    "past_stays_12m",
+    "past_cancellations",
+    "cancellation_ratio",
+    "booking_changes_count",
+    "special_requests_count",
+    "days_in_waiting_list",
+    "days_since_last_stay",
+    "lifetime_spend_usd",
+    "adr_with_resort_fee",
+    "total_stay_revenue"
+   ]
+  },
+  {
+   "paradigm": "hybrid",
+   "method": "consensus_funnel",
+   "selection": {
+    "n_selected": 17,
+    "n_dropped": 15,
+    "reduction_pct": 46.9,
+    "traps_kept": [
+     "adr_with_resort_fee",
+     "total_stay_revenue"
+    ],
+    "traps_dropped": 6,
+    "runtime_sec": 8.725783500005491,
+    "device": "cuda"
+   },
+   "substages": [
+    {
+     "name": "input (all encoded features)",
+     "n_features": 32,
+     "val_roc_auc": 0.7582498319022483,
+     "traps_left": 8
+    },
+    {
+     "name": "Stage 1 \u00b7 variance + collinearity filter",
+     "n_features": 28,
+     "val_roc_auc": 0.7548014127939779,
+     "traps_left": 6
+    },
+    {
+     "name": "Stage 2 \u00b7 GPU XGBoost gain ranking",
+     "n_features": 20,
+     "val_roc_auc": 0.7594825487483481,
+     "traps_left": 5
+    },
+    {
+     "name": "Stage 3 \u00b7 Boruta shadow verification",
+     "n_features": 17,
+     "val_roc_auc": 0.7567316387018989,
+     "traps_left": 2
+    }
+   ],
+   "val": {
+    "roc_auc": 0.7567316387018989,
+    "pr_auc": 0.6405370299228472,
+    "log_loss": 0.5556674003601074,
+    "brier_score": 0.18735647201538086,
+    "inference_latency_ms": 0.526849995367229
+   },
+   "test": {
+    "roc_auc": 0.7396223790275833,
+    "pr_auc": 0.6296940224414369,
+    "log_loss": 0.5670983791351318,
+    "brier_score": 0.1922968178987503,
+    "inference_latency_ms": 0.5404000403359532
+   },
+   "overall": {
+    "test_roc_auc": 0.7396223790275833,
+    "delta_auc_vs_baseline": -0.0016790453593429344,
+    "delta_logloss_vs_baseline": 0.001702725887298584,
+    "latency_gain_pct": 21.52762123172701,
+    "val_test_gap": 0.017109259674315536
+   },
+   "examples": [
+    {
+     "name": "Risky: long-lead non-refundable OTA",
+     "probability": 0.9915,
+     "risk_tier": "High",
+     "top_features": [
+      "adr_with_resort_fee",
+      "lead_time_days",
+      "cancellation_ratio"
+     ]
+    },
+    {
+     "name": "Typical: mid-lead direct, Silver",
+     "probability": 0.5989,
+     "risk_tier": "Medium",
+     "top_features": [
+      "cancellation_ratio",
+      "adr_with_resort_fee",
+      "market_segment"
+     ]
+    },
+    {
+     "name": "Safe: short-lead corporate Platinum",
+     "probability": 0.0919,
+     "risk_tier": "Low",
+     "top_features": [
+      "market_segment",
+      "loyalty_tier",
+      "lead_time_days"
+     ]
+    }
+   ],
+   "selected_features": [
+    "loyalty_tier",
+    "market_segment__Direct_Web",
+    "market_segment__OTA_Expedia",
+    "market_segment__OTA_Booking",
+    "market_segment__Corporate",
+    "deposit_type__Non_Refundable",
+    "lead_time_days",
+    "past_stays_12m",
+    "past_cancellations",
+    "cancellation_ratio",
+    "booking_changes_count",
+    "special_requests_count",
+    "days_in_waiting_list",
+    "lifetime_spend_usd",
+    "adr_with_resort_fee",
+    "total_stay_revenue",
+    "room_type_upgraded"
+   ]
+  }
+ ]
+}

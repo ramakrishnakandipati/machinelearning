@@ -135,6 +135,10 @@ Structured JSONL logs: `output/logs/pipeline.jsonl`, `output/logs/api_requests.j
 
 ![Hybrid flows](output/screenshots/14_streamlit_tab6_flow_hybrid.png)
 
+## Presentation
+
+`presentation/Hospitality_Feature_Selection_E2E_Presentation.pptx` (91 slides): end-to-end flow, all 19 models, comparison metrics, flow- and stage-level metrics, a Streamlit screenshot story, appendix and glossary. See `presentation/README.md` to rebuild it.
+
 ## Notes and limitations
 
 - Flow metrics (val/test AUC, latency) are recomputed by `python -m src.flows`, so they can differ from the benchmark CSV in the last decimals only through GPU nondeterminism and timing noise.

@@ -1,0 +1,2431 @@
+{
+ "benchmark": [
+  {
+   "method": "full_baseline",
+   "category": "baseline",
+   "n_features": 32,
+   "dimensionality_reduction_pct": 0.0,
+   "roc_auc": 0.7413014243869263,
+   "pr_auc": 0.6311024823461472,
+   "log_loss": 0.5653956532478333,
+   "brier_score": 0.1913298070430755,
+   "val_roc_auc": 0.7582498319022483,
+   "inference_latency_ms": 1.3588000438176095,
+   "execution_time_sec": 0.0,
+   "device_used": "cuda",
+   "traps_kept": 8
+  },
+  {
+   "method": "variance_collinearity_pearson",
+   "category": "filter",
+   "n_features": 28,
+   "dimensionality_reduction_pct": 12.5,
+   "roc_auc": 0.7426824343645905,
+   "pr_auc": 0.6331696902494965,
+   "log_loss": 0.5641060471534729,
+   "brier_score": 0.1909346729516983,
+   "val_roc_auc": 0.7548014127939779,
+   "inference_latency_ms": 1.4026999997440726,
+   "execution_time_sec": 0.051,
+   "device_used": "cpu",
+   "traps_kept": 6
+  },
+  {
+   "method": "variance_collinearity_spearman",
+   "category": "filter",
+   "n_features": 27,
+   "dimensionality_reduction_pct": 15.6,
+   "roc_auc": 0.743145669260911,
+   "pr_auc": 0.6315428509129243,
+   "log_loss": 0.5641605854034424,
+   "brier_score": 0.1907552033662796,
+   "val_roc_auc": 0.7581073352448817,
+   "inference_latency_ms": 1.2642500223591924,
+   "execution_time_sec": 0.101,
+   "device_used": "cpu",
+   "traps_kept": 6
+  },
+  {
+   "method": "anova_f",
+   "category": "filter",
+   "n_features": 15,
+   "dimensionality_reduction_pct": 53.1,
+   "roc_auc": 0.7291993523406162,
+   "pr_auc": 0.6258286606604014,
+   "log_loss": 0.5749132633209229,
+   "brier_score": 0.1942906081676483,
+   "val_roc_auc": 0.7391475511828672,
+   "inference_latency_ms": 0.9696499910205604,
+   "execution_time_sec": 0.005,
+   "device_used": "cpu",
+   "traps_kept": 2
+  },
+  {
+   "method": "chi2",
+   "category": "filter",
+   "n_features": 15,
+   "dimensionality_reduction_pct": 53.1,
+   "roc_auc": 0.7208995258484107,
+   "pr_auc": 0.6091197506263849,
+   "log_loss": 0.5810966491699219,
+   "brier_score": 0.1971480697393417,
+   "val_roc_auc": 0.7295659793336373,
+   "inference_latency_ms": 0.98079998861067,
+   "execution_time_sec": 0.009,
+   "device_used": "cpu",
+   "traps_kept": 1
+  },
+  {
+   "method": "mutual_info",
+   "category": "filter",
+   "n_features": 15,
+   "dimensionality_reduction_pct": 53.1,
+   "roc_auc": 0.7088063900331558,
+   "pr_auc": 0.5920091719719746,
+   "log_loss": 0.5881895422935486,
+   "brier_score": 0.2005745619535446,
+   "val_roc_auc": 0.7092647945343113,
+   "inference_latency_ms": 1.0346499911975116,
+   "execution_time_sec": 1.072,
+   "device_used": "cpu",
+   "traps_kept": 3
+  },
+  {
+   "method": "rfecv_xgb",
+   "category": "wrapper",
+   "n_features": 24,
+   "dimensionality_reduction_pct": 25.0,
+   "roc_auc": 0.7420332292544188,
+   "pr_auc": 0.6291247913340574,
+   "log_loss": 0.5656366944313049,
+   "brier_score": 0.1913213282823562,
+   "val_roc_auc": 0.7552086151063846,
+   "inference_latency_ms": 1.1844999971799552,
+   "execution_time_sec": 11.264,
+   "device_used": "cuda",
+   "traps_kept": 6
+  },
+  {
+   "method": "sfs_forward",
+   "category": "wrapper",
+   "n_features": 12,
+   "dimensionality_reduction_pct": 62.5,
+   "roc_auc": 0.7142176402167109,
+   "pr_auc": 0.5916818573414815,
+   "log_loss": 0.586648166179657,
+   "brier_score": 0.1999732255935669,
+   "val_roc_auc": 0.7233236596619497,
+   "inference_latency_ms": 0.9910500375553966,
+   "execution_time_sec": 10.042,
+   "device_used": "cpu",
+   "traps_kept": 2
+  },
+  {
+   "method": "sfs_backward",
+   "category": "wrapper",
+   "n_features": 12,
+   "dimensionality_reduction_pct": 62.5,
+   "roc_auc": 0.7135561175988685,
+   "pr_auc": 0.5946811287749323,
+   "log_loss": 0.5860012769699097,
+   "brier_score": 0.1999120265245437,
+   "val_roc_auc": 0.723205314980408,
+   "inference_latency_ms": 0.9416000102646648,
+   "execution_time_sec": 17.714,
+   "device_used": "cpu",
+   "traps_kept": 2
+  },
+  {
+   "method": "lasso_l1",
+   "category": "embedded",
+   "n_features": 26,
+   "dimensionality_reduction_pct": 18.8,
+   "roc_auc": 0.7434461198401718,
+   "pr_auc": 0.6334138467543924,
+   "log_loss": 0.5644352436065674,
+   "brier_score": 0.1906374096870422,
+   "val_roc_auc": 0.7566099127437417,
+   "inference_latency_ms": 1.3212499907240272,
+   "execution_time_sec": 11.056,
+   "device_used": "cpu",
+   "traps_kept": 6
+  },
+  {
+   "method": "elasticnet",
+   "category": "embedded",
+   "n_features": 27,
+   "dimensionality_reduction_pct": 15.6,
+   "roc_auc": 0.7442771893283044,
+   "pr_auc": 0.6337114739885346,
+   "log_loss": 0.5629363059997559,
+   "brier_score": 0.1904909312725067,
+   "val_roc_auc": 0.7556940698204638,
+   "inference_latency_ms": 1.258350006537512,
+   "execution_time_sec": 11.152,
+   "device_used": "cpu",
+   "traps_kept": 6
+  },
+  {
+   "method": "xgb_gain",
+   "category": "embedded",
+   "n_features": 25,
+   "dimensionality_reduction_pct": 21.9,
+   "roc_auc": 0.7409333482753558,
+   "pr_auc": 0.6316331330917275,
+   "log_loss": 0.5651650428771973,
+   "brier_score": 0.1911389231681823,
+   "val_roc_auc": 0.7551178036772833,
+   "inference_latency_ms": 1.216250006109476,
+   "execution_time_sec": 0.431,
+   "device_used": "cuda",
+   "traps_kept": 6
+  },
+  {
+   "method": "xgb_cover",
+   "category": "embedded",
+   "n_features": 25,
+   "dimensionality_reduction_pct": 21.9,
+   "roc_auc": 0.7421544721730595,
+   "pr_auc": 0.6334061682972356,
+   "log_loss": 0.5645029544830322,
+   "brier_score": 0.1908071935176849,
+   "val_roc_auc": 0.7573837420491695,
+   "inference_latency_ms": 1.382599992211908,
+   "execution_time_sec": 0.413,
+   "device_used": "cuda",
+   "traps_kept": 5
+  },
+  {
+   "method": "lgbm_gain",
+   "category": "embedded",
+   "n_features": 21,
+   "dimensionality_reduction_pct": 34.4,
+   "roc_auc": 0.7441890346165438,
+   "pr_auc": 0.6355492312984022,
+   "log_loss": 0.5617730021476746,
+   "brier_score": 0.1899289786815643,
+   "val_roc_auc": 0.7531320282249652,
+   "inference_latency_ms": 1.2977500446140766,
+   "execution_time_sec": 0.323,
+   "device_used": "cpu",
+   "traps_kept": 6
+  },
+  {
+   "method": "lgbm_split",
+   "category": "embedded",
+   "n_features": 21,
+   "dimensionality_reduction_pct": 34.4,
+   "roc_auc": 0.7362454497677546,
+   "pr_auc": 0.6246133741898208,
+   "log_loss": 0.5685794949531555,
+   "brier_score": 0.1928174644708633,
+   "val_roc_auc": 0.748440265401232,
+   "inference_latency_ms": 1.1132000072393566,
+   "execution_time_sec": 0.269,
+   "device_used": "cpu",
+   "traps_kept": 6
+  },
+  {
+   "method": "group_lasso_mlp",
+   "category": "embedded",
+   "n_features": 23,
+   "dimensionality_reduction_pct": 28.1,
+   "roc_auc": 0.7421984287690608,
+   "pr_auc": 0.6308716223046018,
+   "log_loss": 0.5653778910636902,
+   "brier_score": 0.1914620697498321,
+   "val_roc_auc": 0.7568808979124965,
+   "inference_latency_ms": 1.2481000158004465,
+   "execution_time_sec": 21.699,
+   "device_used": "cuda",
+   "traps_kept": 2
+  },
+  {
+   "method": "permutation_oof",
+   "category": "hybrid",
+   "n_features": 13,
+   "dimensionality_reduction_pct": 59.4,
+   "roc_auc": 0.7369927118997751,
+   "pr_auc": 0.6300566262600267,
+   "log_loss": 0.5686739683151245,
+   "brier_score": 0.1921308040618896,
+   "val_roc_auc": 0.7480847483170904,
+   "inference_latency_ms": 0.9941500029526652,
+   "execution_time_sec": 17.129,
+   "device_used": "cuda",
+   "traps_kept": 1
+  },
+  {
+   "method": "boruta",
+   "category": "hybrid",
+   "n_features": 18,
+   "dimensionality_reduction_pct": 43.8,
+   "roc_auc": 0.7409149927737289,
+   "pr_auc": 0.6354755858055647,
+   "log_loss": 0.5650793313980103,
+   "brier_score": 0.1912684738636016,
+   "val_roc_auc": 0.7537242346721902,
+   "inference_latency_ms": 1.0426000226289034,
+   "execution_time_sec": 8.722,
+   "device_used": "cuda",
+   "traps_kept": 2
+  },
+  {
+   "method": "shap_rfe",
+   "category": "hybrid",
+   "n_features": 21,
+   "dimensionality_reduction_pct": 34.4,
+   "roc_auc": 0.7425462172209384,
+   "pr_auc": 0.6295996928777425,
+   "log_loss": 0.5645761489868164,
+   "brier_score": 0.191052496433258,
+   "val_roc_auc": 0.7571335275796242,
+   "inference_latency_ms": 1.1927999730687588,
+   "execution_time_sec": 3.059,
+   "device_used": "cuda",
+   "traps_kept": 4
+  },
+  {
+   "method": "consensus_funnel",
+   "category": "hybrid",
+   "n_features": 17,
+   "dimensionality_reduction_pct": 46.9,
+   "roc_auc": 0.7396223790275833,
+   "pr_auc": 0.6296940224414369,
+   "log_loss": 0.5670983791351318,
+   "brier_score": 0.1922968178987503,
+   "val_roc_auc": 0.7567316387018989,
+   "inference_latency_ms": 1.032449974445626,
+   "execution_time_sec": 8.726,
+   "device_used": "cuda",
+   "traps_kept": 2
+  }
+ ],
+ "flows": {
+  "data": {
+   "rows": 15000,
+   "raw_features": 25,
+   "encoded_features": 32,
+   "cancel_rate": 0.35888888888888887,
+   "planted_traps": 8,
+   "train_rows": 9000,
+   "val_rows": 3000,
+   "test_rows": 3000,
+   "train_rate": 0.35888888888888887,
+   "val_rate": 0.3586666666666667,
+   "test_rate": 0.3586666666666667,
+   "disjoint": true
+  },
+  "baseline": {
+   "n_features": 32,
+   "val": {
+    "roc_auc": 0.7582498319022483,
+    "pr_auc": 0.6479141597702378,
+    "log_loss": 0.5524578094482422,
+    "brier_score": 0.18620800971984863,
+    "inference_latency_ms": 0.7427999807987362
+   },
+   "test": {
+    "roc_auc": 0.7413014243869263,
+    "pr_auc": 0.6311024823461472,
+    "log_loss": 0.5653956532478333,
+    "brier_score": 0.19132980704307556,
+    "inference_latency_ms": 0.6886500050313771
+   }
+  },
+  "examples": [
+   {
+    "name": "Risky: long-lead non-refundable OTA",
+    "booking": {
+     "lead_time_days": 220,
+     "adr_usd": 260,
+     "loyalty_tier": "None",
+     "deposit_type": "Non_Refundable",
+     "market_segment": "OTA_Booking",
+     "past_cancellations": 2
+    }
+   },
+   {
+    "name": "Typical: mid-lead direct, Silver",
+    "booking": {
+     "lead_time_days": 60,
+     "adr_usd": 150,
+     "loyalty_tier": "Silver",
+     "deposit_type": "Partial_Deposit",
+     "market_segment": "Direct_Web",
+     "past_cancellations": 1
+    }
+   },
+   {
+    "name": "Safe: short-lead corporate Platinum",
+    "booking": {
+     "lead_time_days": 7,
+     "adr_usd": 120,
+     "loyalty_tier": "Platinum",
+     "deposit_type": "No_Deposit",
+     "market_segment": "Corporate",
+     "past_cancellations": 0
+    }
+   }
+  ],
+  "flows": [
+   {
+    "paradigm": "filter",
+    "method": "variance_collinearity_pearson",
+    "selection": {
+     "n_selected": 28,
+     "n_dropped": 4,
+     "reduction_pct": 12.5,
+     "traps_kept": [
+      "adr_with_resort_fee",
+      "random_gaussian_noise_1",
+      "random_gaussian_noise_2",
+      "random_uniform_noise",
+      "session_hash_numeric",
+      "total_stay_revenue"
+     ],
+     "traps_dropped": 2,
+     "runtime_sec": 0.05109580000862479,
+     "device": "cpu"
+    },
+    "substages": [
+     {
+      "name": "input (all encoded features)",
+      "n_features": 32,
+      "val_roc_auc": 0.7582498319022483,
+      "traps_left": 8
+     },
+     {
+      "name": "after variance / near-constant filter",
+      "n_features": 30,
+      "val_roc_auc": 0.7564461623476493,
+      "traps_left": 6
+     },
+     {
+      "name": "after collinearity pruning (|\u03c1|>0.9)",
+      "n_features": 28,
+      "val_roc_auc": 0.7548014127939779,
+      "traps_left": 6
+     }
+    ],
+    "val": {
+     "roc_auc": 0.7548014127939779,
+     "pr_auc": 0.6453057949478651,
+     "log_loss": 0.5551496744155884,
+     "brier_score": 0.18747495114803314,
+     "inference_latency_ms": 0.6499000010080636
+    },
+    "test": {
+     "roc_auc": 0.7426824343645905,
+     "pr_auc": 0.6331696902494965,
+     "log_loss": 0.5641060471534729,
+     "brier_score": 0.1909346729516983,
+     "inference_latency_ms": 0.6575500010512769
+    },
+    "overall": {
+     "test_roc_auc": 0.7426824343645905,
+     "delta_auc_vs_baseline": 0.001381009977664216,
+     "delta_logloss_vs_baseline": -0.0012896060943603516,
+     "latency_gain_pct": 4.516082734753358,
+     "val_test_gap": 0.012118978429387472
+    },
+    "examples": [
+     {
+      "name": "Risky: long-lead non-refundable OTA",
+      "probability": 0.9918,
+      "risk_tier": "High",
+      "top_features": [
+       "cancellation_ratio",
+       "past_cancellations",
+       "adr_with_resort_fee"
+      ]
+     },
+     {
+      "name": "Typical: mid-lead direct, Silver",
+      "probability": 0.5991,
+      "risk_tier": "Medium",
+      "top_features": [
+       "cancellation_ratio",
+       "adr_with_resort_fee",
+       "market_segment"
+      ]
+     },
+     {
+      "name": "Safe: short-lead corporate Platinum",
+      "probability": 0.0621,
+      "risk_tier": "Low",
+      "top_features": [
+       "market_segment",
+       "loyalty_tier",
+       "lead_time_days"
+      ]
+     }
+    ],
+    "selected_features": [
+     "loyalty_tier",
+     "market_segment__Direct_Web",
+     "market_segment__Mobile_App",
+     "market_segment__OTA_Expedia",
+     "market_segment__OTA_Booking",
+     "market_segment__Corporate",
+     "market_segment__Group",
+     "deposit_type__No_Deposit",
+     "deposit_type__Non_Refundable",
+     "deposit_type__Partial_Deposit",
+     "lead_time_days",
+     "past_stays_12m",
+     "past_cancellations",
+     "cancellation_ratio",
+     "length_of_stay_nights",
+     "weekend_nights_ratio",
+     "booking_changes_count",
+     "special_requests_count",
+     "days_in_waiting_list",
+     "lifetime_spend_usd",
+     "adr_with_resort_fee",
+     "total_stay_revenue",
+     "session_hash_numeric",
+     "random_uniform_noise",
+     "random_gaussian_noise_1",
+     "random_gaussian_noise_2",
+     "is_repeated_guest",
+     "room_type_upgraded"
+    ]
+   },
+   {
+    "paradigm": "filter",
+    "method": "anova_f",
+    "selection": {
+     "n_selected": 15,
+     "n_dropped": 17,
+     "reduction_pct": 53.1,
+     "traps_kept": [
+      "adr_with_resort_fee",
+      "total_stay_revenue"
+     ],
+     "traps_dropped": 6,
+     "runtime_sec": 0.005184899957384914,
+     "device": "cpu"
+    },
+    "substages": [
+     {
+      "name": "input (all encoded features)",
+      "n_features": 32,
+      "val_roc_auc": 0.7582498319022483,
+      "traps_left": 8
+     },
+     {
+      "name": "after selection",
+      "n_features": 15,
+      "val_roc_auc": 0.7391475511828672,
+      "traps_left": 2
+     }
+    ],
+    "val": {
+     "roc_auc": 0.7391475511828672,
+     "pr_auc": 0.6284644547896697,
+     "log_loss": 0.568066418170929,
+     "brier_score": 0.1927914172410965,
+     "inference_latency_ms": 0.5149999924469739
+    },
+    "test": {
+     "roc_auc": 0.7291993523406162,
+     "pr_auc": 0.6258286606604014,
+     "log_loss": 0.5749132633209229,
+     "brier_score": 0.19429060816764832,
+     "inference_latency_ms": 0.5016499781049788
+    },
+    "overall": {
+     "test_roc_auc": 0.7291993523406162,
+     "delta_auc_vs_baseline": -0.012102072046310086,
+     "delta_logloss_vs_baseline": 0.0095176100730896,
+     "latency_gain_pct": 27.154581508770626,
+     "val_test_gap": 0.009948198842251066
+    },
+    "examples": [
+     {
+      "name": "Risky: long-lead non-refundable OTA",
+      "probability": 0.9883,
+      "risk_tier": "High",
+      "top_features": [
+       "lead_time_days",
+       "cancellation_ratio",
+       "adr_with_resort_fee"
+      ]
+     },
+     {
+      "name": "Typical: mid-lead direct, Silver",
+      "probability": 0.7138,
+      "risk_tier": "High",
+      "top_features": [
+       "cancellation_ratio",
+       "adr_with_resort_fee",
+       "days_since_last_stay"
+      ]
+     },
+     {
+      "name": "Safe: short-lead corporate Platinum",
+      "probability": 0.057,
+      "risk_tier": "Low",
+      "top_features": [
+       "market_segment",
+       "loyalty_tier",
+       "lead_time_days"
+      ]
+     }
+    ],
+    "selected_features": [
+     "loyalty_tier",
+     "market_segment__Direct_Web",
+     "market_segment__OTA_Booking",
+     "market_segment__Corporate",
+     "deposit_type__Non_Refundable",
+     "lead_time_days",
+     "adr_usd",
+     "past_stays_12m",
+     "past_cancellations",
+     "cancellation_ratio",
+     "booking_changes_count",
+     "days_since_last_stay",
+     "adr_with_resort_fee",
+     "total_stay_revenue",
+     "is_repeated_guest"
+    ]
+   },
+   {
+    "paradigm": "wrapper",
+    "method": "rfecv_xgb",
+    "selection": {
+     "n_selected": 24,
+     "n_dropped": 8,
+     "reduction_pct": 25.0,
+     "traps_kept": [
+      "adr_with_resort_fee",
+      "random_gaussian_noise_1",
+      "random_gaussian_noise_2",
+      "random_uniform_noise",
+      "session_hash_numeric",
+      "total_stay_revenue"
+     ],
+     "traps_dropped": 2,
+     "runtime_sec": 11.264029600017238,
+     "device": "cuda"
+    },
+    "substages": [
+     {
+      "name": "input (all encoded features)",
+      "n_features": 32,
+      "val_roc_auc": 0.7582498319022483,
+      "traps_left": 8
+     },
+     {
+      "name": "RFECV optimum (24 features, CV-chosen)",
+      "n_features": 24,
+      "val_roc_auc": 0.7552086151063846,
+      "traps_left": 6
+     }
+    ],
+    "val": {
+     "roc_auc": 0.7552086151063846,
+     "pr_auc": 0.640708079751693,
+     "log_loss": 0.5557193160057068,
+     "brier_score": 0.18762552738189697,
+     "inference_latency_ms": 0.610099988989532
+    },
+    "test": {
+     "roc_auc": 0.7420332292544188,
+     "pr_auc": 0.6291247913340574,
+     "log_loss": 0.5656366944313049,
+     "brier_score": 0.19132132828235626,
+     "inference_latency_ms": 0.604950007982552
+    },
+    "overall": {
+     "test_roc_auc": 0.7420332292544188,
+     "delta_auc_vs_baseline": 0.0007318048674925803,
+     "delta_logloss_vs_baseline": 0.0002410411834716797,
+     "latency_gain_pct": 12.154214250678963,
+     "val_test_gap": 0.01317538585196576
+    },
+    "examples": [
+     {
+      "name": "Risky: long-lead non-refundable OTA",
+      "probability": 0.9898,
+      "risk_tier": "High",
+      "top_features": [
+       "cancellation_ratio",
+       "past_cancellations",
+       "lead_time_days"
+      ]
+     },
+     {
+      "name": "Typical: mid-lead direct, Silver",
+      "probability": 0.5433,
+      "risk_tier": "Medium",
+      "top_features": [
+       "cancellation_ratio",
+       "market_segment",
+       "lifetime_spend_usd"
+      ]
+     },
+     {
+      "name": "Safe: short-lead corporate Platinum",
+      "probability": 0.0651,
+      "risk_tier": "Low",
+      "top_features": [
+       "market_segment",
+       "loyalty_tier",
+       "lead_time_days"
+      ]
+     }
+    ],
+    "selected_features": [
+     "loyalty_tier",
+     "market_segment__Direct_Web",
+     "market_segment__OTA_Expedia",
+     "market_segment__OTA_Booking",
+     "market_segment__Corporate",
+     "deposit_type__Non_Refundable",
+     "lead_time_days",
+     "adr_usd",
+     "past_stays_12m",
+     "past_cancellations",
+     "cancellation_ratio",
+     "weekend_nights_ratio",
+     "booking_changes_count",
+     "special_requests_count",
+     "days_in_waiting_list",
+     "days_since_last_stay",
+     "lifetime_spend_usd",
+     "adr_with_resort_fee",
+     "total_stay_revenue",
+     "session_hash_numeric",
+     "random_uniform_noise",
+     "random_gaussian_noise_1",
+     "random_gaussian_noise_2",
+     "room_type_upgraded"
+    ]
+   },
+   {
+    "paradigm": "wrapper",
+    "method": "sfs_forward",
+    "selection": {
+     "n_selected": 12,
+     "n_dropped": 20,
+     "reduction_pct": 62.5,
+     "traps_kept": [
+      "adr_with_resort_fee",
+      "total_stay_revenue"
+     ],
+     "traps_dropped": 6,
+     "runtime_sec": 10.041684600000735,
+     "device": "cpu"
+    },
+    "substages": [
+     {
+      "name": "input (all encoded features)",
+      "n_features": 32,
+      "val_roc_auc": 0.7582498319022483,
+      "traps_left": 8
+     },
+     {
+      "name": "after selection",
+      "n_features": 12,
+      "val_roc_auc": 0.7233236596619497,
+      "traps_left": 2
+     }
+    ],
+    "val": {
+     "roc_auc": 0.7233236596619497,
+     "pr_auc": 0.5907836067966712,
+     "log_loss": 0.5827741026878357,
+     "brier_score": 0.1988218128681183,
+     "inference_latency_ms": 0.47580001410096884
+    },
+    "test": {
+     "roc_auc": 0.7142176402167109,
+     "pr_auc": 0.5916818573414815,
+     "log_loss": 0.586648166179657,
+     "brier_score": 0.1999732255935669,
+     "inference_latency_ms": 0.4700499994214624
+    },
+    "overall": {
+     "test_roc_auc": 0.7142176402167109,
+     "delta_auc_vs_baseline": -0.027083784170215397,
+     "delta_logloss_vs_baseline": 0.02125251293182373,
+     "latency_gain_pct": 31.743266392621972,
+     "val_test_gap": 0.009106019445238811
+    },
+    "examples": [
+     {
+      "name": "Risky: long-lead non-refundable OTA",
+      "probability": 0.9702,
+      "risk_tier": "High",
+      "top_features": [
+       "adr_with_resort_fee",
+       "cancellation_ratio",
+       "past_cancellations"
+      ]
+     },
+     {
+      "name": "Typical: mid-lead direct, Silver",
+      "probability": 0.5438,
+      "risk_tier": "Medium",
+      "top_features": [
+       "cancellation_ratio",
+       "market_segment",
+       "adr_with_resort_fee"
+      ]
+     },
+     {
+      "name": "Safe: short-lead corporate Platinum",
+      "probability": 0.118,
+      "risk_tier": "Low",
+      "top_features": [
+       "loyalty_tier",
+       "market_segment",
+       "is_repeated_guest"
+      ]
+     }
+    ],
+    "selected_features": [
+     "loyalty_tier",
+     "market_segment__Mobile_App",
+     "market_segment__OTA_Expedia",
+     "market_segment__OTA_Booking",
+     "market_segment__Group",
+     "past_cancellations",
+     "cancellation_ratio",
+     "booking_changes_count",
+     "days_in_waiting_list",
+     "adr_with_resort_fee",
+     "total_stay_revenue",
+     "is_repeated_guest"
+    ]
+   },
+   {
+    "paradigm": "embedded",
+    "method": "lasso_l1",
+    "selection": {
+     "n_selected": 26,
+     "n_dropped": 6,
+     "reduction_pct": 18.8,
+     "traps_kept": [
+      "adr_with_resort_fee",
+      "random_gaussian_noise_1",
+      "random_gaussian_noise_2",
+      "random_uniform_noise",
+      "session_hash_numeric",
+      "total_stay_revenue"
+     ],
+     "traps_dropped": 2,
+     "runtime_sec": 11.055515600019135,
+     "device": "cpu"
+    },
+    "substages": [
+     {
+      "name": "input (all encoded features)",
+      "n_features": 32,
+      "val_roc_auc": 0.7582498319022483,
+      "traps_left": 8
+     },
+     {
+      "name": "after selection",
+      "n_features": 26,
+      "val_roc_auc": 0.7566099127437417,
+      "traps_left": 6
+     }
+    ],
+    "val": {
+     "roc_auc": 0.7566099127437417,
+     "pr_auc": 0.6454772612312636,
+     "log_loss": 0.5538114309310913,
+     "brier_score": 0.1867923140525818,
+     "inference_latency_ms": 0.6492000247817487
+    },
+    "test": {
+     "roc_auc": 0.7434461198401718,
+     "pr_auc": 0.6334138467543924,
+     "log_loss": 0.5644352436065674,
+     "brier_score": 0.19063740968704224,
+     "inference_latency_ms": 0.6301499961409718
+    },
+    "overall": {
+     "test_roc_auc": 0.7434461198401718,
+     "delta_auc_vs_baseline": 0.002144695453245582,
+     "delta_logloss_vs_baseline": -0.0009604096412658691,
+     "latency_gain_pct": 8.494882518404957,
+     "val_test_gap": 0.013163792903569838
+    },
+    "examples": [
+     {
+      "name": "Risky: long-lead non-refundable OTA",
+      "probability": 0.9885,
+      "risk_tier": "High",
+      "top_features": [
+       "cancellation_ratio",
+       "adr_with_resort_fee",
+       "past_cancellations"
+      ]
+     },
+     {
+      "name": "Typical: mid-lead direct, Silver",
+      "probability": 0.6555,
+      "risk_tier": "Medium",
+      "top_features": [
+       "cancellation_ratio",
+       "adr_with_resort_fee",
+       "market_segment"
+      ]
+     },
+     {
+      "name": "Safe: short-lead corporate Platinum",
+      "probability": 0.0795,
+      "risk_tier": "Low",
+      "top_features": [
+       "loyalty_tier",
+       "market_segment",
+       "days_since_last_stay"
+      ]
+     }
+    ],
+    "selected_features": [
+     "loyalty_tier",
+     "market_segment__Direct_Web",
+     "market_segment__Mobile_App",
+     "market_segment__OTA_Expedia",
+     "market_segment__OTA_Booking",
+     "market_segment__Corporate",
+     "market_segment__Group",
+     "deposit_type__Non_Refundable",
+     "deposit_type__Partial_Deposit",
+     "lead_time_days",
+     "past_stays_12m",
+     "past_cancellations",
+     "cancellation_ratio",
+     "weekend_nights_ratio",
+     "booking_changes_count",
+     "special_requests_count",
+     "days_in_waiting_list",
+     "days_since_last_stay",
+     "adr_with_resort_fee",
+     "total_stay_revenue",
+     "session_hash_numeric",
+     "random_uniform_noise",
+     "random_gaussian_noise_1",
+     "random_gaussian_noise_2",
+     "is_repeated_guest",
+     "room_type_upgraded"
+    ]
+   },
+   {
+    "paradigm": "embedded",
+    "method": "group_lasso_mlp",
+    "selection": {
+     "n_selected": 23,
+     "n_dropped": 9,
+     "reduction_pct": 28.1,
+     "traps_kept": [
+      "adr_with_resort_fee",
+      "total_stay_revenue"
+     ],
+     "traps_dropped": 6,
+     "runtime_sec": 21.698731100012083,
+     "device": "cuda"
+    },
+    "substages": [
+     {
+      "name": "input (all encoded features)",
+      "n_features": 32,
+      "val_roc_auc": 0.7582498319022483,
+      "traps_left": 8
+     },
+     {
+      "name": "after selection",
+      "n_features": 23,
+      "val_roc_auc": 0.7568808979124965,
+      "traps_left": 2
+     }
+    ],
+    "val": {
+     "roc_auc": 0.7568808979124965,
+     "pr_auc": 0.6461886166930149,
+     "log_loss": 0.5540581941604614,
+     "brier_score": 0.18627755343914032,
+     "inference_latency_ms": 0.610099988989532
+    },
+    "test": {
+     "roc_auc": 0.7421984287690608,
+     "pr_auc": 0.6308716223046018,
+     "log_loss": 0.5653778910636902,
+     "brier_score": 0.19146206974983215,
+     "inference_latency_ms": 0.5977500113658607
+    },
+    "overall": {
+     "test_roc_auc": 0.7421984287690608,
+     "delta_auc_vs_baseline": 0.0008970043821345808,
+     "delta_logloss_vs_baseline": -1.7762184143066406e-05,
+     "latency_gain_pct": 13.199737602757256,
+     "val_test_gap": 0.014682469143435628
+    },
+    "examples": [
+     {
+      "name": "Risky: long-lead non-refundable OTA",
+      "probability": 0.9885,
+      "risk_tier": "High",
+      "top_features": [
+       "adr_with_resort_fee",
+       "cancellation_ratio",
+       "lead_time_days"
+      ]
+     },
+     {
+      "name": "Typical: mid-lead direct, Silver",
+      "probability": 0.5358,
+      "risk_tier": "Medium",
+      "top_features": [
+       "cancellation_ratio",
+       "market_segment",
+       "days_since_last_stay"
+      ]
+     },
+     {
+      "name": "Safe: short-lead corporate Platinum",
+      "probability": 0.0765,
+      "risk_tier": "Low",
+      "top_features": [
+       "market_segment",
+       "loyalty_tier",
+       "lead_time_days"
+      ]
+     }
+    ],
+    "selected_features": [
+     "loyalty_tier",
+     "market_segment__Direct_Web",
+     "market_segment__Mobile_App",
+     "market_segment__OTA_Expedia",
+     "market_segment__OTA_Booking",
+     "market_segment__Corporate",
+     "market_segment__Group",
+     "deposit_type__No_Deposit",
+     "deposit_type__Non_Refundable",
+     "deposit_type__Partial_Deposit",
+     "lead_time_days",
+     "past_stays_12m",
+     "past_cancellations",
+     "cancellation_ratio",
+     "weekend_nights_ratio",
+     "booking_changes_count",
+     "special_requests_count",
+     "days_in_waiting_list",
+     "days_since_last_stay",
+     "adr_with_resort_fee",
+     "total_stay_revenue",
+     "is_repeated_guest",
+     "room_type_upgraded"
+    ]
+   },
+   {
+    "paradigm": "hybrid",
+    "method": "permutation_oof",
+    "selection": {
+     "n_selected": 13,
+     "n_dropped": 19,
+     "reduction_pct": 59.4,
+     "traps_kept": [
+      "adr_with_resort_fee"
+     ],
+     "traps_dropped": 7,
+     "runtime_sec": 17.1286068999907,
+     "device": "cuda"
+    },
+    "substages": [
+     {
+      "name": "input (all encoded features)",
+      "n_features": 32,
+      "val_roc_auc": 0.7582498319022483,
+      "traps_left": 8
+     },
+     {
+      "name": "after selection",
+      "n_features": 13,
+      "val_roc_auc": 0.7480847483170904,
+      "traps_left": 1
+     }
+    ],
+    "val": {
+     "roc_auc": 0.7480847483170904,
+     "pr_auc": 0.6332589760608999,
+     "log_loss": 0.5605888962745667,
+     "brier_score": 0.18955902755260468,
+     "inference_latency_ms": 0.5032999906688929
+    },
+    "test": {
+     "roc_auc": 0.7369927118997751,
+     "pr_auc": 0.6300566262600267,
+     "log_loss": 0.5686739683151245,
+     "brier_score": 0.19213080406188965,
+     "inference_latency_ms": 0.5055000074207783
+    },
+    "overall": {
+     "test_roc_auc": 0.7369927118997751,
+     "delta_auc_vs_baseline": -0.004308712487151145,
+     "delta_logloss_vs_baseline": 0.0032783150672912598,
+     "latency_gain_pct": 26.595512418859833,
+     "val_test_gap": 0.011092036417315265
+    },
+    "examples": [
+     {
+      "name": "Risky: long-lead non-refundable OTA",
+      "probability": 0.9879,
+      "risk_tier": "High",
+      "top_features": [
+       "cancellation_ratio",
+       "lead_time_days",
+       "adr_with_resort_fee"
+      ]
+     },
+     {
+      "name": "Typical: mid-lead direct, Silver",
+      "probability": 0.6008,
+      "risk_tier": "Medium",
+      "top_features": [
+       "cancellation_ratio",
+       "adr_with_resort_fee",
+       "market_segment"
+      ]
+     },
+     {
+      "name": "Safe: short-lead corporate Platinum",
+      "probability": 0.0656,
+      "risk_tier": "Low",
+      "top_features": [
+       "loyalty_tier",
+       "market_segment",
+       "lead_time_days"
+      ]
+     }
+    ],
+    "selected_features": [
+     "loyalty_tier",
+     "market_segment__Direct_Web",
+     "market_segment__OTA_Expedia",
+     "market_segment__OTA_Booking",
+     "market_segment__Corporate",
+     "deposit_type__Non_Refundable",
+     "lead_time_days",
+     "adr_usd",
+     "cancellation_ratio",
+     "booking_changes_count",
+     "special_requests_count",
+     "days_in_waiting_list",
+     "adr_with_resort_fee"
+    ]
+   },
+   {
+    "paradigm": "hybrid",
+    "method": "boruta",
+    "selection": {
+     "n_selected": 18,
+     "n_dropped": 14,
+     "reduction_pct": 43.8,
+     "traps_kept": [
+      "adr_with_resort_fee",
+      "total_stay_revenue"
+     ],
+     "traps_dropped": 6,
+     "runtime_sec": 8.721714799990878,
+     "device": "cuda"
+    },
+    "substages": [
+     {
+      "name": "input (all encoded features)",
+      "n_features": 32,
+      "val_roc_auc": 0.7582498319022483,
+      "traps_left": 8
+     },
+     {
+      "name": "after selection",
+      "n_features": 18,
+      "val_roc_auc": 0.7537242346721902,
+      "traps_left": 2
+     }
+    ],
+    "val": {
+     "roc_auc": 0.7537242346721902,
+     "pr_auc": 0.6390409285128157,
+     "log_loss": 0.5580742359161377,
+     "brier_score": 0.1882590800523758,
+     "inference_latency_ms": 0.5478999810293317
+    },
+    "test": {
+     "roc_auc": 0.7409149927737289,
+     "pr_auc": 0.6354755858055647,
+     "log_loss": 0.5650793313980103,
+     "brier_score": 0.19126847386360168,
+     "inference_latency_ms": 0.5497499951161444
+    },
+    "overall": {
+     "test_roc_auc": 0.7409149927737289,
+     "delta_auc_vs_baseline": -0.00038643161319740216,
+     "delta_logloss_vs_baseline": -0.00031632184982299805,
+     "latency_gain_pct": 20.169898918232633,
+     "val_test_gap": 0.012809241898461332
+    },
+    "examples": [
+     {
+      "name": "Risky: long-lead non-refundable OTA",
+      "probability": 0.9907,
+      "risk_tier": "High",
+      "top_features": [
+       "lead_time_days",
+       "cancellation_ratio",
+       "adr_with_resort_fee"
+      ]
+     },
+     {
+      "name": "Typical: mid-lead direct, Silver",
+      "probability": 0.5616,
+      "risk_tier": "Medium",
+      "top_features": [
+       "cancellation_ratio",
+       "adr_with_resort_fee",
+       "market_segment"
+      ]
+     },
+     {
+      "name": "Safe: short-lead corporate Platinum",
+      "probability": 0.0789,
+      "risk_tier": "Low",
+      "top_features": [
+       "market_segment",
+       "loyalty_tier",
+       "lead_time_days"
+      ]
+     }
+    ],
+    "selected_features": [
+     "loyalty_tier",
+     "market_segment__Direct_Web",
+     "market_segment__OTA_Expedia",
+     "market_segment__OTA_Booking",
+     "market_segment__Corporate",
+     "deposit_type__Non_Refundable",
+     "lead_time_days",
+     "adr_usd",
+     "past_stays_12m",
+     "past_cancellations",
+     "cancellation_ratio",
+     "booking_changes_count",
+     "special_requests_count",
+     "days_in_waiting_list",
+     "days_since_last_stay",
+     "lifetime_spend_usd",
+     "adr_with_resort_fee",
+     "total_stay_revenue"
+    ]
+   },
+   {
+    "paradigm": "hybrid",
+    "method": "consensus_funnel",
+    "selection": {
+     "n_selected": 17,
+     "n_dropped": 15,
+     "reduction_pct": 46.9,
+     "traps_kept": [
+      "adr_with_resort_fee",
+      "total_stay_revenue"
+     ],
+     "traps_dropped": 6,
+     "runtime_sec": 8.725783500005491,
+     "device": "cuda"
+    },
+    "substages": [
+     {
+      "name": "input (all encoded features)",
+      "n_features": 32,
+      "val_roc_auc": 0.7582498319022483,
+      "traps_left": 8
+     },
+     {
+      "name": "Stage 1 \u00b7 variance + collinearity filter",
+      "n_features": 28,
+      "val_roc_auc": 0.7548014127939779,
+      "traps_left": 6
+     },
+     {
+      "name": "Stage 2 \u00b7 GPU XGBoost gain ranking",
+      "n_features": 20,
+      "val_roc_auc": 0.7594825487483481,
+      "traps_left": 5
+     },
+     {
+      "name": "Stage 3 \u00b7 Boruta shadow verification",
+      "n_features": 17,
+      "val_roc_auc": 0.7567316387018989,
+      "traps_left": 2
+     }
+    ],
+    "val": {
+     "roc_auc": 0.7567316387018989,
+     "pr_auc": 0.6405370299228472,
+     "log_loss": 0.5556674003601074,
+     "brier_score": 0.18735647201538086,
+     "inference_latency_ms": 0.526849995367229
+    },
+    "test": {
+     "roc_auc": 0.7396223790275833,
+     "pr_auc": 0.6296940224414369,
+     "log_loss": 0.5670983791351318,
+     "brier_score": 0.1922968178987503,
+     "inference_latency_ms": 0.5404000403359532
+    },
+    "overall": {
+     "test_roc_auc": 0.7396223790275833,
+     "delta_auc_vs_baseline": -0.0016790453593429344,
+     "delta_logloss_vs_baseline": 0.001702725887298584,
+     "latency_gain_pct": 21.52762123172701,
+     "val_test_gap": 0.017109259674315536
+    },
+    "examples": [
+     {
+      "name": "Risky: long-lead non-refundable OTA",
+      "probability": 0.9915,
+      "risk_tier": "High",
+      "top_features": [
+       "adr_with_resort_fee",
+       "lead_time_days",
+       "cancellation_ratio"
+      ]
+     },
+     {
+      "name": "Typical: mid-lead direct, Silver",
+      "probability": 0.5989,
+      "risk_tier": "Medium",
+      "top_features": [
+       "cancellation_ratio",
+       "adr_with_resort_fee",
+       "market_segment"
+      ]
+     },
+     {
+      "name": "Safe: short-lead corporate Platinum",
+      "probability": 0.0919,
+      "risk_tier": "Low",
+      "top_features": [
+       "market_segment",
+       "loyalty_tier",
+       "lead_time_days"
+      ]
+     }
+    ],
+    "selected_features": [
+     "loyalty_tier",
+     "market_segment__Direct_Web",
+     "market_segment__OTA_Expedia",
+     "market_segment__OTA_Booking",
+     "market_segment__Corporate",
+     "deposit_type__Non_Refundable",
+     "lead_time_days",
+     "past_stays_12m",
+     "past_cancellations",
+     "cancellation_ratio",
+     "booking_changes_count",
+     "special_requests_count",
+     "days_in_waiting_list",
+     "lifetime_spend_usd",
+     "adr_with_resort_fee",
+     "total_stay_revenue",
+     "room_type_upgraded"
+    ]
+   }
+  ]
+ },
+ "selected": {
+  "full_baseline": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__Mobile_App",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "market_segment__Group",
+   "deposit_type__No_Deposit",
+   "deposit_type__Non_Refundable",
+   "deposit_type__Partial_Deposit",
+   "lead_time_days",
+   "adr_usd",
+   "past_stays_12m",
+   "past_cancellations",
+   "cancellation_ratio",
+   "length_of_stay_nights",
+   "weekend_nights_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "days_since_last_stay",
+   "lifetime_spend_usd",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "constant_region_code",
+   "session_hash_numeric",
+   "random_uniform_noise",
+   "random_gaussian_noise_1",
+   "random_gaussian_noise_2",
+   "is_repeated_guest",
+   "room_type_upgraded",
+   "legacy_pms_flag"
+  ],
+  "variance_collinearity_pearson": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__Mobile_App",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "market_segment__Group",
+   "deposit_type__No_Deposit",
+   "deposit_type__Non_Refundable",
+   "deposit_type__Partial_Deposit",
+   "lead_time_days",
+   "past_stays_12m",
+   "past_cancellations",
+   "cancellation_ratio",
+   "length_of_stay_nights",
+   "weekend_nights_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "lifetime_spend_usd",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "session_hash_numeric",
+   "random_uniform_noise",
+   "random_gaussian_noise_1",
+   "random_gaussian_noise_2",
+   "is_repeated_guest",
+   "room_type_upgraded"
+  ],
+  "variance_collinearity_spearman": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__Mobile_App",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "market_segment__Group",
+   "deposit_type__No_Deposit",
+   "deposit_type__Non_Refundable",
+   "deposit_type__Partial_Deposit",
+   "lead_time_days",
+   "past_stays_12m",
+   "cancellation_ratio",
+   "length_of_stay_nights",
+   "weekend_nights_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "days_since_last_stay",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "session_hash_numeric",
+   "random_uniform_noise",
+   "random_gaussian_noise_1",
+   "random_gaussian_noise_2",
+   "is_repeated_guest",
+   "room_type_upgraded"
+  ],
+  "anova_f": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "deposit_type__Non_Refundable",
+   "lead_time_days",
+   "adr_usd",
+   "past_stays_12m",
+   "past_cancellations",
+   "cancellation_ratio",
+   "booking_changes_count",
+   "days_since_last_stay",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "is_repeated_guest"
+  ],
+  "chi2": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "deposit_type__Non_Refundable",
+   "adr_usd",
+   "past_stays_12m",
+   "past_cancellations",
+   "cancellation_ratio",
+   "booking_changes_count",
+   "days_since_last_stay",
+   "adr_with_resort_fee",
+   "is_repeated_guest",
+   "room_type_upgraded"
+  ],
+  "mutual_info": [
+   "loyalty_tier",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "deposit_type__Partial_Deposit",
+   "adr_usd",
+   "past_stays_12m",
+   "past_cancellations",
+   "cancellation_ratio",
+   "days_since_last_stay",
+   "lifetime_spend_usd",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "random_uniform_noise",
+   "is_repeated_guest"
+  ],
+  "rfecv_xgb": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "deposit_type__Non_Refundable",
+   "lead_time_days",
+   "adr_usd",
+   "past_stays_12m",
+   "past_cancellations",
+   "cancellation_ratio",
+   "weekend_nights_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "days_since_last_stay",
+   "lifetime_spend_usd",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "session_hash_numeric",
+   "random_uniform_noise",
+   "random_gaussian_noise_1",
+   "random_gaussian_noise_2",
+   "room_type_upgraded"
+  ],
+  "sfs_forward": [
+   "loyalty_tier",
+   "market_segment__Mobile_App",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Group",
+   "past_cancellations",
+   "cancellation_ratio",
+   "booking_changes_count",
+   "days_in_waiting_list",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "is_repeated_guest"
+  ],
+  "sfs_backward": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "past_cancellations",
+   "cancellation_ratio",
+   "booking_changes_count",
+   "days_in_waiting_list",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "is_repeated_guest"
+  ],
+  "lasso_l1": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__Mobile_App",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "market_segment__Group",
+   "deposit_type__Non_Refundable",
+   "deposit_type__Partial_Deposit",
+   "lead_time_days",
+   "past_stays_12m",
+   "past_cancellations",
+   "cancellation_ratio",
+   "weekend_nights_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "days_since_last_stay",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "session_hash_numeric",
+   "random_uniform_noise",
+   "random_gaussian_noise_1",
+   "random_gaussian_noise_2",
+   "is_repeated_guest",
+   "room_type_upgraded"
+  ],
+  "elasticnet": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__Mobile_App",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "market_segment__Group",
+   "deposit_type__Non_Refundable",
+   "deposit_type__Partial_Deposit",
+   "lead_time_days",
+   "past_stays_12m",
+   "past_cancellations",
+   "cancellation_ratio",
+   "weekend_nights_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "days_since_last_stay",
+   "lifetime_spend_usd",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "session_hash_numeric",
+   "random_uniform_noise",
+   "random_gaussian_noise_1",
+   "random_gaussian_noise_2",
+   "is_repeated_guest",
+   "room_type_upgraded"
+  ],
+  "xgb_gain": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__Mobile_App",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "deposit_type__Non_Refundable",
+   "lead_time_days",
+   "adr_usd",
+   "past_stays_12m",
+   "past_cancellations",
+   "cancellation_ratio",
+   "weekend_nights_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "days_since_last_stay",
+   "lifetime_spend_usd",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "session_hash_numeric",
+   "random_uniform_noise",
+   "random_gaussian_noise_1",
+   "random_gaussian_noise_2",
+   "room_type_upgraded"
+  ],
+  "xgb_cover": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "market_segment__Group",
+   "deposit_type__Non_Refundable",
+   "deposit_type__Partial_Deposit",
+   "lead_time_days",
+   "adr_usd",
+   "past_stays_12m",
+   "past_cancellations",
+   "cancellation_ratio",
+   "weekend_nights_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "days_since_last_stay",
+   "lifetime_spend_usd",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "session_hash_numeric",
+   "random_gaussian_noise_1",
+   "random_gaussian_noise_2",
+   "room_type_upgraded"
+  ],
+  "lgbm_gain": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "deposit_type__Non_Refundable",
+   "lead_time_days",
+   "adr_usd",
+   "past_stays_12m",
+   "cancellation_ratio",
+   "weekend_nights_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "days_since_last_stay",
+   "lifetime_spend_usd",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "session_hash_numeric",
+   "random_uniform_noise",
+   "random_gaussian_noise_1",
+   "random_gaussian_noise_2"
+  ],
+  "lgbm_split": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__OTA_Booking",
+   "deposit_type__Non_Refundable",
+   "lead_time_days",
+   "adr_usd",
+   "past_stays_12m",
+   "cancellation_ratio",
+   "length_of_stay_nights",
+   "weekend_nights_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "days_since_last_stay",
+   "lifetime_spend_usd",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "session_hash_numeric",
+   "random_uniform_noise",
+   "random_gaussian_noise_1",
+   "random_gaussian_noise_2"
+  ],
+  "group_lasso_mlp": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__Mobile_App",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "market_segment__Group",
+   "deposit_type__No_Deposit",
+   "deposit_type__Non_Refundable",
+   "deposit_type__Partial_Deposit",
+   "lead_time_days",
+   "past_stays_12m",
+   "past_cancellations",
+   "cancellation_ratio",
+   "weekend_nights_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "days_since_last_stay",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "is_repeated_guest",
+   "room_type_upgraded"
+  ],
+  "permutation_oof": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "deposit_type__Non_Refundable",
+   "lead_time_days",
+   "adr_usd",
+   "cancellation_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "adr_with_resort_fee"
+  ],
+  "boruta": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "deposit_type__Non_Refundable",
+   "lead_time_days",
+   "adr_usd",
+   "past_stays_12m",
+   "past_cancellations",
+   "cancellation_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "days_since_last_stay",
+   "lifetime_spend_usd",
+   "adr_with_resort_fee",
+   "total_stay_revenue"
+  ],
+  "shap_rfe": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "deposit_type__Non_Refundable",
+   "lead_time_days",
+   "adr_usd",
+   "past_stays_12m",
+   "cancellation_ratio",
+   "weekend_nights_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "days_since_last_stay",
+   "lifetime_spend_usd",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "session_hash_numeric",
+   "random_gaussian_noise_1",
+   "room_type_upgraded"
+  ],
+  "consensus_funnel": [
+   "loyalty_tier",
+   "market_segment__Direct_Web",
+   "market_segment__OTA_Expedia",
+   "market_segment__OTA_Booking",
+   "market_segment__Corporate",
+   "deposit_type__Non_Refundable",
+   "lead_time_days",
+   "past_stays_12m",
+   "past_cancellations",
+   "cancellation_ratio",
+   "booking_changes_count",
+   "special_requests_count",
+   "days_in_waiting_list",
+   "lifetime_spend_usd",
+   "adr_with_resort_fee",
+   "total_stay_revenue",
+   "room_type_upgraded"
+  ]
+ },
+ "registry": {
+  "baseline": "full_baseline",
+  "consensus": "consensus_funnel",
+  "filter": "variance_collinearity_spearman",
+  "wrapper": "rfecv_xgb",
+  "embedded": "xgb_cover",
+  "hybrid": "shap_rfe"
+ },
+ "run_meta": {
+  "hardware": {
+   "cuda_available": true,
+   "device": "cuda",
+   "device_name": "NVIDIA GeForce RTX 3090",
+   "xgboost_device": "cuda",
+   "cuml_available": false,
+   "lightgbm_device": "cpu",
+   "torch_version": "2.15.0+cu132",
+   "cuda_version": "13.2",
+   "memory_total_gb": 24.0,
+   "memory_allocated_mb": 0.0
+  },
+  "n_encoded_features": 32,
+  "n_samples": 15000,
+  "positive_rate": 0.3588
+ },
+ "jaccard": {
+  "variance_collinearity_pearson": {
+   "variance_collinearity_pearson": 1.0,
+   "variance_collinearity_spearman": 0.896551724137931,
+   "anova_f": 0.4333333333333333,
+   "chi2": 0.4333333333333333,
+   "mutual_info": 0.4333333333333333,
+   "rfecv_xgb": 0.7333333333333333,
+   "sfs_forward": 0.4285714285714285,
+   "sfs_backward": 0.4285714285714285,
+   "lasso_l1": 0.8620689655172413,
+   "elasticnet": 0.896551724137931,
+   "xgb_gain": 0.7666666666666667,
+   "xgb_cover": 0.7666666666666667,
+   "lgbm_gain": 0.6333333333333333,
+   "lgbm_split": 0.6333333333333333,
+   "group_lasso_mlp": 0.7586206896551724,
+   "permutation_oof": 0.4137931034482758,
+   "boruta": 0.5333333333333333,
+   "shap_rfe": 0.6333333333333333,
+   "consensus_funnel": 0.6071428571428571
+  },
+  "variance_collinearity_spearman": {
+   "variance_collinearity_pearson": 0.896551724137931,
+   "variance_collinearity_spearman": 1.0,
+   "anova_f": 0.4482758620689655,
+   "chi2": 0.4482758620689655,
+   "mutual_info": 0.4,
+   "rfecv_xgb": 0.7,
+   "sfs_forward": 0.3928571428571428,
+   "sfs_backward": 0.3928571428571428,
+   "lasso_l1": 0.8928571428571429,
+   "elasticnet": 0.8620689655172413,
+   "xgb_gain": 0.7333333333333333,
+   "xgb_cover": 0.7333333333333333,
+   "lgbm_gain": 0.6551724137931034,
+   "lgbm_split": 0.6551724137931034,
+   "group_lasso_mlp": 0.7857142857142857,
+   "permutation_oof": 0.4285714285714285,
+   "boruta": 0.5,
+   "shap_rfe": 0.6551724137931034,
+   "consensus_funnel": 0.5172413793103449
+  },
+  "anova_f": {
+   "variance_collinearity_pearson": 0.4333333333333333,
+   "variance_collinearity_spearman": 0.4482758620689655,
+   "anova_f": 1.0,
+   "chi2": 0.7647058823529411,
+   "mutual_info": 0.5789473684210527,
+   "rfecv_xgb": 0.56,
+   "sfs_forward": 0.4210526315789473,
+   "sfs_backward": 0.5882352941176471,
+   "lasso_l1": 0.5185185185185185,
+   "elasticnet": 0.5,
+   "xgb_gain": 0.5384615384615384,
+   "xgb_cover": 0.5384615384615384,
+   "lgbm_gain": 0.5,
+   "lgbm_split": 0.5,
+   "group_lasso_mlp": 0.5833333333333334,
+   "permutation_oof": 0.5555555555555556,
+   "boruta": 0.7368421052631579,
+   "shap_rfe": 0.5652173913043478,
+   "consensus_funnel": 0.6
+  },
+  "chi2": {
+   "variance_collinearity_pearson": 0.4333333333333333,
+   "variance_collinearity_spearman": 0.4482758620689655,
+   "anova_f": 0.7647058823529411,
+   "chi2": 1.0,
+   "mutual_info": 0.5789473684210527,
+   "rfecv_xgb": 0.56,
+   "sfs_forward": 0.4210526315789473,
+   "sfs_backward": 0.5882352941176471,
+   "lasso_l1": 0.5185185185185185,
+   "elasticnet": 0.5,
+   "xgb_gain": 0.5384615384615384,
+   "xgb_cover": 0.5384615384615384,
+   "lgbm_gain": 0.44,
+   "lgbm_split": 0.3846153846153846,
+   "group_lasso_mlp": 0.5833333333333334,
+   "permutation_oof": 0.5555555555555556,
+   "boruta": 0.65,
+   "shap_rfe": 0.5652173913043478,
+   "consensus_funnel": 0.6
+  },
+  "mutual_info": {
+   "variance_collinearity_pearson": 0.4333333333333333,
+   "variance_collinearity_spearman": 0.4,
+   "anova_f": 0.5789473684210527,
+   "chi2": 0.5789473684210527,
+   "mutual_info": 1.0,
+   "rfecv_xgb": 0.5,
+   "sfs_forward": 0.4210526315789473,
+   "sfs_backward": 0.5,
+   "lasso_l1": 0.4642857142857143,
+   "elasticnet": 0.5,
+   "xgb_gain": 0.4814814814814814,
+   "xgb_cover": 0.4814814814814814,
+   "lgbm_gain": 0.44,
+   "lgbm_split": 0.3846153846153846,
+   "group_lasso_mlp": 0.4615384615384615,
+   "permutation_oof": 0.3333333333333333,
+   "boruta": 0.5714285714285714,
+   "shap_rfe": 0.44,
+   "consensus_funnel": 0.4545454545454545
+  },
+  "rfecv_xgb": {
+   "variance_collinearity_pearson": 0.7333333333333333,
+   "variance_collinearity_spearman": 0.7,
+   "anova_f": 0.56,
+   "chi2": 0.56,
+   "mutual_info": 0.5,
+   "rfecv_xgb": 1.0,
+   "sfs_forward": 0.3333333333333333,
+   "sfs_backward": 0.44,
+   "lasso_l1": 0.7857142857142857,
+   "elasticnet": 0.8214285714285714,
+   "xgb_gain": 0.96,
+   "xgb_cover": 0.8846153846153846,
+   "lgbm_gain": 0.875,
+   "lgbm_split": 0.8,
+   "group_lasso_mlp": 0.6206896551724138,
+   "permutation_oof": 0.5416666666666666,
+   "boruta": 0.75,
+   "shap_rfe": 0.875,
+   "consensus_funnel": 0.7083333333333334
+  },
+  "sfs_forward": {
+   "variance_collinearity_pearson": 0.4285714285714285,
+   "variance_collinearity_spearman": 0.3928571428571428,
+   "anova_f": 0.4210526315789473,
+   "chi2": 0.4210526315789473,
+   "mutual_info": 0.4210526315789473,
+   "rfecv_xgb": 0.3333333333333333,
+   "sfs_forward": 1.0,
+   "sfs_backward": 0.7142857142857143,
+   "lasso_l1": 0.4615384615384615,
+   "elasticnet": 0.4444444444444444,
+   "xgb_gain": 0.3703703703703703,
+   "xgb_cover": 0.3703703703703703,
+   "lgbm_gain": 0.32,
+   "lgbm_split": 0.2692307692307692,
+   "group_lasso_mlp": 0.5217391304347826,
+   "permutation_oof": 0.3888888888888889,
+   "boruta": 0.4285714285714285,
+   "shap_rfe": 0.32,
+   "consensus_funnel": 0.45
+  },
+  "sfs_backward": {
+   "variance_collinearity_pearson": 0.4285714285714285,
+   "variance_collinearity_spearman": 0.3928571428571428,
+   "anova_f": 0.5882352941176471,
+   "chi2": 0.5882352941176471,
+   "mutual_info": 0.5,
+   "rfecv_xgb": 0.44,
+   "sfs_forward": 0.7142857142857143,
+   "sfs_backward": 1.0,
+   "lasso_l1": 0.4615384615384615,
+   "elasticnet": 0.4444444444444444,
+   "xgb_gain": 0.4230769230769231,
+   "xgb_cover": 0.4230769230769231,
+   "lgbm_gain": 0.375,
+   "lgbm_split": 0.32,
+   "group_lasso_mlp": 0.5217391304347826,
+   "permutation_oof": 0.5625,
+   "boruta": 0.5789473684210527,
+   "shap_rfe": 0.4347826086956521,
+   "consensus_funnel": 0.6111111111111112
+  },
+  "lasso_l1": {
+   "variance_collinearity_pearson": 0.8620689655172413,
+   "variance_collinearity_spearman": 0.8928571428571429,
+   "anova_f": 0.5185185185185185,
+   "chi2": 0.5185185185185185,
+   "mutual_info": 0.4642857142857143,
+   "rfecv_xgb": 0.7857142857142857,
+   "sfs_forward": 0.4615384615384615,
+   "sfs_backward": 0.4615384615384615,
+   "lasso_l1": 1.0,
+   "elasticnet": 0.9629629629629628,
+   "xgb_gain": 0.8214285714285714,
+   "xgb_cover": 0.8214285714285714,
+   "lgbm_gain": 0.6785714285714286,
+   "lgbm_split": 0.6206896551724138,
+   "group_lasso_mlp": 0.8148148148148148,
+   "permutation_oof": 0.4444444444444444,
+   "boruta": 0.5714285714285714,
+   "shap_rfe": 0.6785714285714286,
+   "consensus_funnel": 0.5925925925925926
+  },
+  "elasticnet": {
+   "variance_collinearity_pearson": 0.896551724137931,
+   "variance_collinearity_spearman": 0.8620689655172413,
+   "anova_f": 0.5,
+   "chi2": 0.5,
+   "mutual_info": 0.5,
+   "rfecv_xgb": 0.8214285714285714,
+   "sfs_forward": 0.4444444444444444,
+   "sfs_backward": 0.4444444444444444,
+   "lasso_l1": 0.9629629629629628,
+   "elasticnet": 1.0,
+   "xgb_gain": 0.8571428571428571,
+   "xgb_cover": 0.8571428571428571,
+   "lgbm_gain": 0.7142857142857143,
+   "lgbm_split": 0.6551724137931034,
+   "group_lasso_mlp": 0.7857142857142857,
+   "permutation_oof": 0.4285714285714285,
+   "boruta": 0.6071428571428571,
+   "shap_rfe": 0.7142857142857143,
+   "consensus_funnel": 0.6296296296296297
+  },
+  "xgb_gain": {
+   "variance_collinearity_pearson": 0.7666666666666667,
+   "variance_collinearity_spearman": 0.7333333333333333,
+   "anova_f": 0.5384615384615384,
+   "chi2": 0.5384615384615384,
+   "mutual_info": 0.4814814814814814,
+   "rfecv_xgb": 0.96,
+   "sfs_forward": 0.3703703703703703,
+   "sfs_backward": 0.4230769230769231,
+   "lasso_l1": 0.8214285714285714,
+   "elasticnet": 0.8571428571428571,
+   "xgb_gain": 1.0,
+   "xgb_cover": 0.8518518518518519,
+   "lgbm_gain": 0.84,
+   "lgbm_split": 0.7692307692307693,
+   "group_lasso_mlp": 0.6551724137931034,
+   "permutation_oof": 0.52,
+   "boruta": 0.72,
+   "shap_rfe": 0.84,
+   "consensus_funnel": 0.68
+  },
+  "xgb_cover": {
+   "variance_collinearity_pearson": 0.7666666666666667,
+   "variance_collinearity_spearman": 0.7333333333333333,
+   "anova_f": 0.5384615384615384,
+   "chi2": 0.5384615384615384,
+   "mutual_info": 0.4814814814814814,
+   "rfecv_xgb": 0.8846153846153846,
+   "sfs_forward": 0.3703703703703703,
+   "sfs_backward": 0.4230769230769231,
+   "lasso_l1": 0.8214285714285714,
+   "elasticnet": 0.8571428571428571,
+   "xgb_gain": 0.8518518518518519,
+   "xgb_cover": 1.0,
+   "lgbm_gain": 0.7692307692307693,
+   "lgbm_split": 0.7037037037037037,
+   "group_lasso_mlp": 0.7142857142857143,
+   "permutation_oof": 0.52,
+   "boruta": 0.72,
+   "shap_rfe": 0.84,
+   "consensus_funnel": 0.68
+  },
+  "lgbm_gain": {
+   "variance_collinearity_pearson": 0.6333333333333333,
+   "variance_collinearity_spearman": 0.6551724137931034,
+   "anova_f": 0.5,
+   "chi2": 0.44,
+   "mutual_info": 0.44,
+   "rfecv_xgb": 0.875,
+   "sfs_forward": 0.32,
+   "sfs_backward": 0.375,
+   "lasso_l1": 0.6785714285714286,
+   "elasticnet": 0.7142857142857143,
+   "xgb_gain": 0.84,
+   "xgb_cover": 0.7692307692307693,
+   "lgbm_gain": 1.0,
+   "lgbm_split": 0.9090909090909092,
+   "group_lasso_mlp": 0.5172413793103449,
+   "permutation_oof": 0.5454545454545454,
+   "boruta": 0.6956521739130435,
+   "shap_rfe": 0.8260869565217391,
+   "consensus_funnel": 0.5833333333333334
+  },
+  "lgbm_split": {
+   "variance_collinearity_pearson": 0.6333333333333333,
+   "variance_collinearity_spearman": 0.6551724137931034,
+   "anova_f": 0.5,
+   "chi2": 0.3846153846153846,
+   "mutual_info": 0.3846153846153846,
+   "rfecv_xgb": 0.8,
+   "sfs_forward": 0.2692307692307692,
+   "sfs_backward": 0.32,
+   "lasso_l1": 0.6206896551724138,
+   "elasticnet": 0.6551724137931034,
+   "xgb_gain": 0.7692307692307693,
+   "xgb_cover": 0.7037037037037037,
+   "lgbm_gain": 0.9090909090909092,
+   "lgbm_split": 1.0,
+   "group_lasso_mlp": 0.4666666666666667,
+   "permutation_oof": 0.4782608695652174,
+   "boruta": 0.625,
+   "shap_rfe": 0.75,
+   "consensus_funnel": 0.52
+  },
+  "group_lasso_mlp": {
+   "variance_collinearity_pearson": 0.7586206896551724,
+   "variance_collinearity_spearman": 0.7857142857142857,
+   "anova_f": 0.5833333333333334,
+   "chi2": 0.5833333333333334,
+   "mutual_info": 0.4615384615384615,
+   "rfecv_xgb": 0.6206896551724138,
+   "sfs_forward": 0.5217391304347826,
+   "sfs_backward": 0.5217391304347826,
+   "lasso_l1": 0.8148148148148148,
+   "elasticnet": 0.7857142857142857,
+   "xgb_gain": 0.6551724137931034,
+   "xgb_cover": 0.7142857142857143,
+   "lgbm_gain": 0.5172413793103449,
+   "lgbm_split": 0.4666666666666667,
+   "group_lasso_mlp": 1.0,
+   "permutation_oof": 0.5,
+   "boruta": 0.64,
+   "shap_rfe": 0.6296296296296297,
+   "consensus_funnel": 0.6666666666666666
+  },
+  "permutation_oof": {
+   "variance_collinearity_pearson": 0.4137931034482758,
+   "variance_collinearity_spearman": 0.4285714285714285,
+   "anova_f": 0.5555555555555556,
+   "chi2": 0.5555555555555556,
+   "mutual_info": 0.3333333333333333,
+   "rfecv_xgb": 0.5416666666666666,
+   "sfs_forward": 0.3888888888888889,
+   "sfs_backward": 0.5625,
+   "lasso_l1": 0.4444444444444444,
+   "elasticnet": 0.4285714285714285,
+   "xgb_gain": 0.52,
+   "xgb_cover": 0.52,
+   "lgbm_gain": 0.5454545454545454,
+   "lgbm_split": 0.4782608695652174,
+   "group_lasso_mlp": 0.5,
+   "permutation_oof": 1.0,
+   "boruta": 0.7222222222222222,
+   "shap_rfe": 0.6190476190476191,
+   "consensus_funnel": 0.6666666666666666
+  },
+  "boruta": {
+   "variance_collinearity_pearson": 0.5333333333333333,
+   "variance_collinearity_spearman": 0.5,
+   "anova_f": 0.7368421052631579,
+   "chi2": 0.65,
+   "mutual_info": 0.5714285714285714,
+   "rfecv_xgb": 0.75,
+   "sfs_forward": 0.4285714285714285,
+   "sfs_backward": 0.5789473684210527,
+   "lasso_l1": 0.5714285714285714,
+   "elasticnet": 0.6071428571428571,
+   "xgb_gain": 0.72,
+   "xgb_cover": 0.72,
+   "lgbm_gain": 0.6956521739130435,
+   "lgbm_split": 0.625,
+   "group_lasso_mlp": 0.64,
+   "permutation_oof": 0.7222222222222222,
+   "boruta": 1.0,
+   "shap_rfe": 0.7727272727272727,
+   "consensus_funnel": 0.8421052631578947
+  },
+  "shap_rfe": {
+   "variance_collinearity_pearson": 0.6333333333333333,
+   "variance_collinearity_spearman": 0.6551724137931034,
+   "anova_f": 0.5652173913043478,
+   "chi2": 0.5652173913043478,
+   "mutual_info": 0.44,
+   "rfecv_xgb": 0.875,
+   "sfs_forward": 0.32,
+   "sfs_backward": 0.4347826086956521,
+   "lasso_l1": 0.6785714285714286,
+   "elasticnet": 0.7142857142857143,
+   "xgb_gain": 0.84,
+   "xgb_cover": 0.84,
+   "lgbm_gain": 0.8260869565217391,
+   "lgbm_split": 0.75,
+   "group_lasso_mlp": 0.6296296296296297,
+   "permutation_oof": 0.6190476190476191,
+   "boruta": 0.7727272727272727,
+   "shap_rfe": 1.0,
+   "consensus_funnel": 0.7272727272727273
+  },
+  "consensus_funnel": {
+   "variance_collinearity_pearson": 0.6071428571428571,
+   "variance_collinearity_spearman": 0.5172413793103449,
+   "anova_f": 0.6,
+   "chi2": 0.6,
+   "mutual_info": 0.4545454545454545,
+   "rfecv_xgb": 0.7083333333333334,
+   "sfs_forward": 0.45,
+   "sfs_backward": 0.6111111111111112,
+   "lasso_l1": 0.5925925925925926,
+   "elasticnet": 0.6296296296296297,
+   "xgb_gain": 0.68,
+   "xgb_cover": 0.68,
+   "lgbm_gain": 0.5833333333333334,
+   "lgbm_split": 0.52,
+   "group_lasso_mlp": 0.6666666666666666,
+   "permutation_oof": 0.6666666666666666,
+   "boruta": 0.8421052631578947,
+   "shap_rfe": 0.7272727272727273,
+   "consensus_funnel": 1.0
+  }
+ },
+ "catalog": {
+  "variance_collinearity_pearson": {
+   "label": "Variance + Pearson collinearity filter",
+   "category": "filter",
+   "pros": "Instant, model-free; removes constants and near-duplicates.",
+   "cons": "Blind to relevance and interactions; keeps noise that is merely uncorrelated.",
+   "params": {
+    "var_threshold": 0.01,
+    "corr_threshold": 0.9,
+    "near_constant_freq": 0.995
+   }
+  },
+  "variance_collinearity_spearman": {
+   "label": "Variance + Spearman collinearity filter",
+   "category": "filter",
+   "pros": "Catches monotone (non-linear) redundancy.",
+   "cons": "Same relevance blindness as Pearson.",
+   "params": {
+    "var_threshold": 0.01,
+    "corr_threshold": 0.9,
+    "near_constant_freq": 0.995
+   }
+  },
+  "anova_f": {
+   "label": "ANOVA F-test (top-k)",
+   "category": "filter",
+   "pros": "Fast univariate ranking.",
+   "cons": "Linear, univariate; ignores redundancy and interactions.",
+   "params": {
+    "top_k": 15
+   }
+  },
+  "chi2": {
+   "label": "Chi-square (top-k, min-max scaled)",
+   "category": "filter",
+   "pros": "Good for non-negative / one-hot inputs.",
+   "cons": "Requires scaling; univariate.",
+   "params": {
+    "top_k": 15
+   }
+  },
+  "mutual_info": {
+   "label": "Mutual information (top-k)",
+   "category": "filter",
+   "pros": "Captures non-linear marginal dependence.",
+   "cons": "Noisy estimates; ignores redundancy.",
+   "params": {
+    "top_k": 15
+   }
+  },
+  "rfecv_xgb": {
+   "label": "RFECV (GPU XGBoost)",
+   "category": "wrapper",
+   "pros": "Model-aware; CV-chosen subset size.",
+   "cons": "Expensive; tends to keep weakly useful noise.",
+   "params": {
+    "cv": 3,
+    "step": 2,
+    "min_features": 5,
+    "n_estimators": 80
+   }
+  },
+  "sfs_forward": {
+   "label": "Sequential forward selection",
+   "category": "wrapper",
+   "pros": "Finds compact subsets; honours the scoring metric.",
+   "cons": "Greedy; O(p^2) fits; linear base model here.",
+   "params": {
+    "n_features": 12,
+    "pool_size": 25,
+    "cv": 3
+   }
+  },
+  "sfs_backward": {
+   "label": "Sequential backward elimination",
+   "category": "wrapper",
+   "pros": "Sees feature interactions from the full set.",
+   "cons": "Slowest wrapper; greedy.",
+   "params": {
+    "n_features": 12,
+    "pool_size": 25,
+    "cv": 3
+   }
+  },
+  "lasso_l1": {
+   "label": "L1 logistic regression (LogisticRegressionCV)",
+   "category": "embedded",
+   "pros": "Sparse and interpretable; CV-tuned strength.",
+   "cons": "Linear: misses the lead x deposit interaction.",
+   "params": {
+    "cv": 3,
+    "n_cs": 10
+   }
+  },
+  "elasticnet": {
+   "label": "ElasticNet logistic regression",
+   "category": "embedded",
+   "pros": "Keeps correlated groups together.",
+   "cons": "Keeps more features; linear only.",
+   "params": {
+    "cv": 3,
+    "n_cs": 10
+   }
+  },
+  "xgb_gain": {
+   "label": "GPU XGBoost gain importance",
+   "category": "embedded",
+   "pros": "Captures interactions on GPU; very fast.",
+   "cons": "Impurity importance is biased toward high-cardinality noise.",
+   "params": {
+    "cumulative_mass": 0.95,
+    "n_estimators": 200
+   }
+  },
+  "xgb_cover": {
+   "label": "GPU XGBoost cover importance",
+   "category": "embedded",
+   "pros": "Different view of tree usage.",
+   "cons": "Less aligned with predictive value than gain.",
+   "params": {
+    "cumulative_mass": 0.95,
+    "n_estimators": 200
+   }
+  },
+  "lgbm_gain": {
+   "label": "LightGBM gain importance",
+   "category": "embedded",
+   "pros": "Fast CPU boosting.",
+   "cons": "Impurity bias; CPU build.",
+   "params": {
+    "cumulative_mass": 0.95,
+    "n_estimators": 200
+   }
+  },
+  "lgbm_split": {
+   "label": "LightGBM split-count importance",
+   "category": "embedded",
+   "pros": "Cheap.",
+   "cons": "Classic trap: rewards continuous noise with many split points.",
+   "params": {
+    "cumulative_mass": 0.95,
+    "n_estimators": 200
+   }
+  },
+  "group_lasso_mlp": {
+   "label": "PyTorch Group-Lasso MLP (CUDA)",
+   "category": "embedded",
+   "pros": "Non-linear, group-aware (one-hots kept together), GPU trained.",
+   "cons": "Needs lambda tuning; scale sensitive.",
+   "params": {
+    "lam": 0.01,
+    "hidden": 64,
+    "epochs": 60,
+    "lr": 0.003,
+    "batch_size": 512,
+    "rel_threshold": 0.1,
+    "deep_decay": 0.005
+   }
+  },
+  "permutation_oof": {
+   "label": "OOF validation permutation importance",
+   "category": "hybrid",
+   "pros": "Unbiased, held-out; noise gets zero importance.",
+   "cons": "Correlated features share/hide importance.",
+   "params": {
+    "n_splits": 5,
+    "n_repeats": 15,
+    "k_sigma": 1.5
+   }
+  },
+  "boruta": {
+   "label": "Boruta shadow features (GPU XGBoost)",
+   "category": "hybrid",
+   "pros": "Statistical test against random shadows; all-relevant selection.",
+   "cons": "Many model fits; Tentative zone.",
+   "params": {
+    "n_trials": 30,
+    "alpha": 0.05,
+    "n_estimators": 120
+   }
+  },
+  "shap_rfe": {
+   "label": "SHAP recursive elimination",
+   "category": "hybrid",
+   "pros": "Attribution-driven pruning with validation guard.",
+   "cons": "Can keep noise that validation cannot distinguish.",
+   "params": {
+    "drop_fraction": 0.2,
+    "tolerance": 0.002
+   }
+  },
+  "consensus_funnel": {
+   "label": "Consensus funnel (Filter -> GPU gain -> Boruta)",
+   "category": "hybrid",
+   "pros": "Cheap pruning first, rigorous verification last; lean and robust.",
+   "cons": "Multi-stage; most moving parts.",
+   "params": {
+    "embedded_top_k": 20,
+    "boruta_trials": 30
+   }
+  }
+ }
+}

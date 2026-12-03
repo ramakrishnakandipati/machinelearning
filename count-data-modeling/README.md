@@ -170,6 +170,11 @@ Captured by `tests/verify_e2e_playwright.py` (light theme).
 
 Swagger UI: [swagger_apidocs.png](output/screenshots/swagger_apidocs.png)
 
+## Presentation
+
+`presentation/Hospitality_Count_Forecasting_E2E_Presentation.pptx` (120 slides): end-to-end flow, all models, comparisons,
+stage and flow metrics, a Streamlit screenshot story, appendix and glossary. See `presentation/README.md` to rebuild it.
+
 ## Reading the results
 
 See `output/metrics/leaderboard.json` or tab 3.

@@ -1,0 +1,167 @@
+{
+  "t1_bookings": {
+    "Rows": "48,600",
+    "Variance / mean": "4.43",
+    "Pearson dispersion φ": "2.47",
+    "Observed zeros": "24.8%"
+  },
+  "t1_covers": {
+    "Rows": "16,200",
+    "Variance / mean": "32.97",
+    "Pearson dispersion φ": "10.66",
+    "Observed zeros": "0.0%"
+  },
+  "t1_cancels": {
+    "Rows": "10,800",
+    "Variance / mean": "15.87",
+    "Pearson dispersion φ": "12.91",
+    "Observed zeros": "71.7%"
+  },
+  "t1_zero_exposure": {
+    "Rows": "10,800",
+    "Variance / mean": "15.87",
+    "Pearson dispersion φ": "12.91",
+    "Observed zeros": "71.7%"
+  },
+  "t2_pickup": {
+    "Censored rows": "1.54%",
+    "Mean observed (sold out)": "13.2",
+    "Demand lost to capacity": "2.15%"
+  },
+  "t2_fourier": {
+    "Censored rows": "1.54%",
+    "Mean observed (sold out)": "13.2",
+    "Demand lost to capacity": "2.15%"
+  },
+  "t2_censoring": {
+    "Censored rows": "1.54%",
+    "Mean observed (sold out)": "13.2",
+    "Demand lost to capacity": "2.15%"
+  },
+  "t2_covers": {},
+  "t3_board_bookings": {},
+  "t3_calib_bookings": {},
+  "t3_board_covers": {},
+  "t3_calib_covers": {},
+  "t3_board_cancels": {},
+  "t3_calib_cancels": {},
+  "t4_bookings_base": {
+    "Expected count μ̂": "2.78",
+    "80% interval": "0 – 5",
+    "95% interval": "0 – 7",
+    "Dispersion α̂": "0.163",
+    "P(zero)": "10.1%"
+  },
+  "t4_bookings_event": {
+    "Expected count μ̂": "4.75",
+    "80% interval": "1 – 9",
+    "95% interval": "0 – 11",
+    "Dispersion α̂": "0.146",
+    "P(zero)": "2.7%"
+  },
+  "t4_covers_dry": {
+    "Expected count μ̂": "26.87",
+    "80% interval": "14 – 42",
+    "95% interval": "9 – 52",
+    "Dispersion α̂": "0.133",
+    "P(zero)": "0.0%"
+  },
+  "t4_covers_rain": {
+    "Expected count μ̂": "20.15",
+    "80% interval": "10 – 32",
+    "95% interval": "6 – 41",
+    "Dispersion α̂": "0.145",
+    "P(zero)": "0.0%"
+  },
+  "t4_cancels": {
+    "Expected count μ̂": "1.03",
+    "80% interval": "0 – 3",
+    "95% interval": "0 – 10",
+    "Dispersion α̂": "2.022",
+    "P(zero)": "78.3%"
+  },
+  "t5_bookings": {
+    "Baseline 14-day total": "46.6",
+    "Scenario 14-day total": "53.6",
+    "Change": "+7.0"
+  },
+  "t5_bookings_dist": {
+    "Baseline 14-day total": "46.6",
+    "Scenario 14-day total": "53.6",
+    "Change": "+7.0"
+  },
+  "t5_covers": {
+    "Baseline 14-day total": "285.4",
+    "Scenario 14-day total": "300.3",
+    "Change": "+14.9"
+  },
+  "t5_covers_dist": {
+    "Baseline 14-day total": "285.4",
+    "Scenario 14-day total": "300.3",
+    "Change": "+14.9"
+  },
+  "t5_cancels": {
+    "Baseline 14-day total": "28.2",
+    "Scenario 14-day total": "22.4",
+    "Change": "-5.8"
+  },
+  "t5_cancels_dist": {
+    "Baseline 14-day total": "28.2",
+    "Scenario 14-day total": "22.4",
+    "Change": "-5.8"
+  },
+  "t5_inputs": {
+    "Baseline 14-day total": "46.6",
+    "Scenario 14-day total": "53.6",
+    "Change": "+7.0"
+  },
+  "t6_bookings_flow1": {
+    "Rows / holdout": "75,600 / 7,560",
+    "Example flows": "6",
+    "Actual inside 80%": "6 / 6",
+    "Actual inside 95%": "6 / 6",
+    "Mean serving latency": "46 ms"
+  },
+  "t6_bookings_flow2": {
+    "Rows / holdout": "75,600 / 7,560",
+    "Example flows": "6",
+    "Actual inside 80%": "6 / 6",
+    "Actual inside 95%": "6 / 6",
+    "Mean serving latency": "46 ms"
+  },
+  "t6_covers_flow1": {
+    "Rows / holdout": "75,600 / 7,560",
+    "Example flows": "6",
+    "Actual inside 80%": "6 / 6",
+    "Actual inside 95%": "6 / 6",
+    "Mean serving latency": "46 ms"
+  },
+  "t6_covers_flow2": {
+    "Rows / holdout": "75,600 / 7,560",
+    "Example flows": "6",
+    "Actual inside 80%": "6 / 6",
+    "Actual inside 95%": "6 / 6",
+    "Mean serving latency": "46 ms"
+  },
+  "t6_cancels_flow1": {
+    "Rows / holdout": "75,600 / 7,560",
+    "Example flows": "6",
+    "Actual inside 80%": "6 / 6",
+    "Actual inside 95%": "6 / 6",
+    "Mean serving latency": "46 ms"
+  },
+  "t6_cancels_flow2": {
+    "Rows / holdout": "75,600 / 7,560",
+    "Example flows": "6",
+    "Actual inside 80%": "6 / 6",
+    "Actual inside 95%": "6 / 6",
+    "Mean serving latency": "46 ms"
+  },
+  "t6_overall": {
+    "Rows / holdout": "75,600 / 7,560",
+    "Example flows": "6",
+    "Actual inside 80%": "6 / 6",
+    "Actual inside 95%": "6 / 6",
+    "Mean serving latency": "46 ms"
+  }
+}

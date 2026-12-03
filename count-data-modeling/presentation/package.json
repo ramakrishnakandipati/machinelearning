@@ -1,0 +1,8 @@
+{
+  "name": "count-forecasting-presentation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "build": "node build_deck.js" },
+  "dependencies": { "pptxgenjs": "^4.0.1" }
+}

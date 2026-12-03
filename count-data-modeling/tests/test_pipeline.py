@@ -1,6 +1,7 @@
 """Unit and integration tests for data, features, models and the API."""
 from __future__ import annotations
 
+import json
 import sys
 import threading
 from pathlib import Path
@@ -189,6 +190,27 @@ def test_saved_models_predict(name, cfg, trained):
         assert result["interval_95"][0] <= result["interval_80"][0] <= result["interval_80"][1]
         assert result["interval_80"][1] <= result["interval_95"][1]
         assert 0.98 < sum(result["pmf"]) <= 1.0001
+
+
+# ---------------------------------------------------------------- flows
+def test_flows_have_two_examples_per_use_case_matching_holdout_predictions(cfg, trained):
+    out = cfg["output_dir"]
+    report = json.loads((out / "metrics" / "flow_metrics.json").read_text(encoding="utf-8"))
+    assert report["overall"]["flows"] == len(report["flows"]) >= 6
+    for name, uc in USE_CASES.items():
+        flows = [f for f in report["flows"] if f["use_case"] == name]
+        assert len(flows) >= 2
+        test = pd.read_csv(out / "data" / f"{name}_test_predictions.csv.gz", parse_dates=[uc.date_col])
+        for flow in flows:
+            mask = np.ones(len(test), dtype=bool)
+            mask &= (test[uc.date_col] == flow["input"][uc.date_col]).to_numpy()
+            for col in uc.series_cols:
+                mask &= (test[col] == flow["input"][col]).to_numpy()
+            row = test[mask].iloc[0]
+            assert row[uc.target_col] == flow["actual"]
+            # Serving one row must reproduce the batch holdout prediction (no train/serve skew).
+            for model in flow["models"]:
+                assert model["mu"] == pytest.approx(row[f"mean_{model['model']}"], rel=1e-3)
 
 
 # ---------------------------------------------------------------- API

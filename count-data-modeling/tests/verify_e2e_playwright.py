@@ -31,7 +31,7 @@ SHOTS = OUT / "screenshots"
 API_URL = f"http://127.0.0.1:{CFG['api']['port']}"
 UI_URL = f"http://127.0.0.1:{CFG['ui']['port']}"
 TABS = ["1 · Data & Dispersion", "2 · Features & Censoring", "3 · Leaderboard & Calibration",
-        "4 · Live Forecaster", "5 · Shock Simulator"]
+        "4 · Live Forecaster", "5 · Shock Simulator", "6 · End-to-End Flows"]
 IGNORED_CONSOLE = ("favicon",)
 RECORDS = {
     "room_bookings": {"property_id": "PROP_1", "stay_date": "2025-12-20", "days_to_arrival": 7,
@@ -178,13 +178,14 @@ def choose_use_case(page: Page, label: str) -> None:
 
 
 def verify_streamlit(page: Page) -> None:
-    """Walk all five tabs, switching use cases and downloading the forecast."""
+    """Walk all six tabs, switching use cases and downloading the forecast."""
     page.goto(UI_URL, wait_until="domcontentloaded")
     page.get_by_role("tab", name=TABS[0]).wait_for(timeout=60_000)
     settle(page)
     assert_clean(page, "initial load")
 
     labels = [uc.label for uc in USE_CASES.values()]
+    keys = list(USE_CASES)
     for index, tab in enumerate(TABS, start=1):
         page.get_by_role("tab", name=tab).click()
         settle(page)
@@ -192,12 +193,18 @@ def verify_streamlit(page: Page) -> None:
         panel.locator(".js-plotly-plot").first.wait_for(timeout=60_000)
         check(panel.locator(".js-plotly-plot").count() >= 1, f"tab '{tab}' renders charts")
         assert_clean(page, tab)
-        screenshot(page, f"tab{index}.png")
-        for label in labels[1:] + labels[:1]:
+        if tab != TABS[-1]:  # the flows tab is captured once per use case below
+            screenshot(page, f"tab{index}.png")
+        for label, use_case in zip(labels[1:] + labels[:1], keys[1:] + keys[:1]):
             choose_use_case(page, label)
             panel.locator(".js-plotly-plot").first.wait_for(timeout=60_000)
             assert_clean(page, f"{tab} / {label}")
+            if tab == TABS[-1]:
+                check(panel.get_by_role("heading", name="Flow 2:").count() == 1, f"two flows shown for {label}")
+                screenshot(page, f"tab6_flows_{use_case}.png")
 
+    page.get_by_role("tab", name=TABS[4]).click()
+    settle(page)
     with page.expect_download() as download:
         page.get_by_role("button", name="Download forecast CSV").click()
     lines = Path(download.value.path()).read_text(encoding="utf-8").strip().splitlines()
@@ -228,6 +235,9 @@ def main() -> int:
             subprocess.run(command, cwd=ROOT, check=True)
         board = json.loads((OUT / "metrics" / "leaderboard.json").read_text(encoding="utf-8"))
         check(set(board) == set(USE_CASES), "leaderboard.json covers all three use cases")
+        flows = json.loads((OUT / "metrics" / "flow_metrics.json").read_text(encoding="utf-8"))["flows"]
+        check(all(sum(f["use_case"] == name for f in flows) >= 2 for name in USE_CASES),
+              "flow_metrics.json has at least two flows per use case")
 
         print("[2/4] Starting API and Streamlit")
         for name, command in (

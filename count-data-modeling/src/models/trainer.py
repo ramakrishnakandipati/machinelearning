@@ -22,6 +22,7 @@ from src.data.features import FeatureBuilder, add_features, build_history
 from src.data.schema import USE_CASES, UseCase
 from src.data.synthetic_generator import generate_all
 from src.evaluation.metrics import evaluate, randomized_pit
+from src.flows import compute_flow_metrics
 from src.models.deep_count_net import DeepCountModel
 from src.models.gbdt_count import LightGBMPoissonModel, XGBCountModel
 from src.models.glm_baselines import CountModel, HurdleModel, NegativeBinomialGLM, PoissonGLM, ZINBModel
@@ -211,6 +212,8 @@ def train_all(cfg: dict[str, Any] | None = None, use_cases: list[str] | None = N
                           (metrics_dir / "diagnostics.json", diagnostics),
                           (model_dir / "manifest.json", manifest)):
         path.write_text(json.dumps(payload, indent=2, default=float), encoding="utf-8")
+    if set(manifest["use_cases"]) == set(USE_CASES):
+        compute_flow_metrics(out)
     logger.info("Pipeline finished", extra={"fields": {"version": manifest["version"], "output": str(out)}})
     return leaderboard
 

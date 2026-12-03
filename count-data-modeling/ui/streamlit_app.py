@@ -1,4 +1,4 @@
-"""Five-tab executive and data science workbench.
+"""Six-tab executive and data science workbench.
 
 Usage:
     streamlit run ui/streamlit_app.py
@@ -357,6 +357,111 @@ def tab_simulator() -> None:
                        file_name=f"{name}_{model}_14day_forecast.csv", mime="text/csv")
 
 
+# ---------------------------------------------------------------- Tab 6
+STAGES = ("Data", "Diagnostics", "Split", "Features", "Cross-validation", "Holdout test", "Serving", "What-if")
+
+
+def stage_cards(summary: dict, flow: dict) -> None:
+    """Eight bordered cards, one per pipeline stage, each with that stage's metrics."""
+    data, diag, split = summary["data"], summary["diagnostics"], summary["split"]
+    feats, cv, hold = flow["features"], summary["cv"], summary["holdout"]
+    served, shock, gain = flow["serving"], flow["what_if"], summary["vs_poisson"]
+    content = [
+        [f"Rows: **{data['rows']:,}**", f"Mean / variance: **{data['mean_count']:.2f} / {data['variance']:.1f}**",
+         f"Zeros: **{data['zero_share']:.1%}**", f"Censored: **{data['censored_share']:.2%}**"],
+        [f"Dispersion φ: **{diag['phi']:.2f}**", "Cameron-Trivedi p: **" + ("< 0.001" if diag["cameron_trivedi_p"] < 0.001
+                                     else f"{diag['cameron_trivedi_p']:.3f}") + "**",
+         f"Excess zeros: **{diag['excess_zero_share']:.1%}**", f"Family: **{diag['family']}**"],
+        [f"Train: **{split['train_rows']:,}**", f"Validation: **{split['val_rows']:,}**",
+         f"Holdout: **{split['test_rows']:,}**", f"{split['test_start']} to {split['test_end']}"],
+        [f"As of: **{feats['as_of_date']}** (lead {feats['lead_days']}d)",
+         f"log(exposure): **{feats['log_exposure']:.2f}**",
+         f"Velocity / trend: **{feats['velocity_7']:+.2f} / {feats['trend_28']:+.2f}**",
+         f"STLY ratio: **{feats['stly_ratio']:.2f}**"],
+        [f"Champion: **{summary['champion']}**",
+         f"Log-likelihood: **{cv['nb_log_likelihood']:.3f}**" if cv else "CV skipped",
+         f"Deviance: **{cv['poisson_deviance']:.3f}**" if cv else f"Basis: {summary['selection_basis']}",
+         f"Final fit: **{summary['training']['seconds']:.2f}s** on {summary['training']['device']}"],
+        [f"Log-likelihood: **{hold['nb_log_likelihood']:.3f}** ({gain['log_likelihood_gain']:+.2f} vs Poisson)",
+         f"Deviance: **{hold['poisson_deviance']:.3f}** ({gain['deviance_change']:+.3f})",
+         f"wMAPE / MAE: **{hold['wmape']:.3f} / {hold['mae']:.2f}**",
+         f"80% / 95% coverage: **{hold['coverage_80']:.0%} / {hold['coverage_95']:.0%}**"],
+        [f"Predicted: **{served['mu']:.2f}**, actual: **{flow['actual']}**",
+         f"80% interval: **{served['interval_80'][0]} to {served['interval_80'][1]}** "
+         f"({'hit' if served['in_80'] else 'miss'})",
+         f"P(actual): **{np.exp(served['log_prob_actual']):.1%}**", f"Latency: **{served['latency_ms']:.0f} ms**"],
+        [f"**{shock['label']}**", f"Baseline: **{shock['baseline_mu']:.2f}**",
+         f"Scenario: **{shock['shock_mu']:.2f}**", f"Change: **{shock['delta_pct']:+.1f}%**"],
+    ]
+    for start in (0, 4):
+        for offset, column in enumerate(st.columns(4)):
+            index = start + offset
+            with column.container(border=True, height=215):
+                st.markdown(f"**{index + 1} · {STAGES[index]}**")
+                st.markdown("  \n".join(content[index]))
+
+
+def tab_flows() -> None:
+    report = artifact_json("metrics/flow_metrics.json")
+    name = st.selectbox("Use case", list(report["use_cases"]), format_func=label, key="t6_uc")
+    summary = report["use_cases"][name]
+    st.markdown(" → ".join(f"**{stage}**" for stage in STAGES))
+    st.caption(f"Champion chosen by {summary['selection_basis']}. Examples are holdout rows picked by their "
+               "inputs only. Stages 1-3, 5 and 6 are shared by the use case; 4, 7 and 8 are per example.")
+
+    flows = [f for f in report["flows"] if f["use_case"] == name]
+    for number, flow in enumerate(flows, start=1):
+        st.subheader(f"Flow {number}: {flow['title']}")
+        st.caption(" · ".join(f"{k} = {v}" for k, v in flow["input"].items()))
+        stage_cards(summary, flow)
+        models = pd.DataFrame(flow["models"])
+        left, right = st.columns([3, 2])
+        with left:
+            fig = go.Figure(go.Scatter(
+                x=models["model"], y=models["mu"], mode="markers", marker=dict(size=11), name="Mean, 80% interval",
+                error_y=dict(type="data", symmetric=False,
+                             array=[m["interval_80"][1] - m["mu"] for m in flow["models"]],
+                             arrayminus=[max(m["mu"] - m["interval_80"][0], 0) for m in flow["models"]])))
+            fig.add_hline(y=flow["actual"], line_dash="dash", annotation_text=f"actual {flow['actual']}")
+            plot(fig, "Same input through all five served models", 320)
+        with right:
+            table = models[["model", "mu", "abs_error", "log_prob_actual", "in_80"]].rename(columns={
+                "mu": "predicted", "abs_error": "abs error", "log_prob_actual": "log P(actual)", "in_80": "in 80%"})
+            st.dataframe(table.style.format(precision=2), width="stretch", hide_index=True)
+
+    st.subheader("Overall metrics")
+    overall = report["overall"]
+    cols = st.columns(5)
+    cols[0].metric("Rows / holdout", f"{overall['rows']:,} / {overall['holdout_rows']:,}")
+    cols[1].metric("Example flows", overall["flows"])
+    cols[2].metric("Actual inside 80%", f"{overall['examples_in_80']} / {overall['flows']}")
+    cols[3].metric("Actual inside 95%", f"{overall['examples_in_95']} / {overall['flows']}")
+    cols[4].metric("Mean serving latency", f"{overall['mean_latency_ms']:.0f} ms")
+
+    by_case = pd.DataFrame([{
+        "use case": s["label"], "champion": s["champion"],
+        "log-likelihood": s["holdout"]["nb_log_likelihood"],
+        "Poisson log-likelihood": s["baseline_holdout"]["nb_log_likelihood"],
+        "deviance": s["holdout"]["poisson_deviance"], "wMAPE": s["holdout"]["wmape"],
+        "80% coverage": s["holdout"]["coverage_80"], "Poisson 80% coverage": s["baseline_holdout"]["coverage_80"],
+    } for s in report["use_cases"].values()])
+    st.dataframe(by_case.style.format(precision=3), width="stretch", hide_index=True)
+    by_flow = pd.DataFrame([{
+        "use case": report["use_cases"][f["use_case"]]["label"], "flow": f["title"],
+        "model": f["serving"]["model"], "predicted": f["serving"]["mu"], "actual": f["actual"],
+        "abs error": f["serving"]["abs_error"], "in 80%": f["serving"]["in_80"],
+        "what-if change %": f["what_if"]["delta_pct"],
+    } for f in report["flows"]])
+    st.dataframe(by_flow.style.format(precision=2), width="stretch", hide_index=True)
+    st.caption("Six examples illustrate the flow; judge model quality on the holdout metrics, not on them.")
+    coverage = by_case.melt(id_vars="use case", value_vars=["80% coverage", "Poisson 80% coverage"],
+                            var_name="model", value_name="coverage")
+    coverage["model"] = coverage["model"].map({"80% coverage": "Champion", "Poisson 80% coverage": "Poisson GLM"})
+    fig = px.bar(coverage, x="use case", y="coverage", color="model", barmode="group")
+    fig.add_hline(y=0.8, line_dash="dash", annotation_text="nominal 80%")
+    plot(fig, "Holdout coverage of the 80% interval", 340)
+
+
 def main() -> None:
     """Render the workbench."""
     st.title("Hospitality Count Forecasting Workbench")
@@ -371,6 +476,7 @@ def main() -> None:
         "3 · Leaderboard & Calibration": tab_leaderboard,
         "4 · Live Forecaster": tab_forecaster,
         "5 · Shock Simulator": tab_simulator,
+        "6 · End-to-End Flows": tab_flows,
     }
     for tab, view in zip(st.tabs(list(views)), views.values()):
         with tab:

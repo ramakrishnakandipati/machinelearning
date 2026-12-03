@@ -1,0 +1,74 @@
+{
+  "room_bookings": {
+    "n": 43740,
+    "mean": 3.575788751714678,
+    "variance": 15.852025887378904,
+    "variance_mean_ratio": 4.433155029020512,
+    "pearson_dispersion_phi": 2.4656018699969966,
+    "df_resid": 43719,
+    "cameron_trivedi": {
+      "alpha": 0.2883508091816949,
+      "t_stat": 56.815743191476635,
+      "p_value": 0.0
+    },
+    "zero_inflation": {
+      "observed_zero_share": 0.24757658893461362,
+      "poisson_zero_share": 0.027993337271422353,
+      "conditional_poisson_zero_share": 0.12739461876796698,
+      "nb_zero_share": 0.17651624916503098,
+      "excess": 0.12018197016664664,
+      "z_score": 75.38661157142042,
+      "is_zero_inflated": true
+    },
+    "recommended_family": "Hurdle / ZINB",
+    "reason": "Observed zeros far exceed the Poisson expectation."
+  },
+  "walkin_covers": {
+    "n": 14580,
+    "mean": 46.42914951989026,
+    "variance": 1530.7728795839255,
+    "variance_mean_ratio": 32.97008227402792,
+    "pearson_dispersion_phi": 10.663205694262775,
+    "df_resid": 14558,
+    "cameron_trivedi": {
+      "alpha": 0.2218457350194267,
+      "t_stat": 13.25861839566336,
+      "p_value": 2.011190152091606e-40
+    },
+    "zero_inflation": {
+      "observed_zero_share": 6.858710562414266e-05,
+      "poisson_zero_share": 6.856090854183285e-21,
+      "conditional_poisson_zero_share": 7.055068631147101e-07,
+      "nb_zero_share": 0.00021366915359397396,
+      "excess": 6.788159876102795e-05,
+      "z_score": 9.758439099033533,
+      "is_zero_inflated": false
+    },
+    "recommended_family": "Negative Binomial / Deep NB",
+    "reason": "Variance exceeds the Poisson mean."
+  },
+  "group_cancellations": {
+    "n": 9720,
+    "mean": 1.9017489711934157,
+    "variance": 30.181826347102557,
+    "variance_mean_ratio": 15.870562731611406,
+    "pearson_dispersion_phi": 12.913525710155342,
+    "df_resid": 9700,
+    "cameron_trivedi": {
+      "alpha": 5.214899542077803,
+      "t_stat": 14.688885993579143,
+      "p_value": 3.7976095760872435e-49
+    },
+    "zero_inflation": {
+      "observed_zero_share": 0.7169753086419753,
+      "poisson_zero_share": 0.1493072566406127,
+      "conditional_poisson_zero_share": 0.2360484358757493,
+      "nb_zero_share": 0.654275351108959,
+      "excess": 0.48092687276622603,
+      "z_score": 111.6551351524015,
+      "is_zero_inflated": true
+    },
+    "recommended_family": "Hurdle / ZINB",
+    "reason": "Observed zeros far exceed the Poisson expectation."
+  }
+}

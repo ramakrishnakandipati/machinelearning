@@ -1,0 +1,55 @@
+seed: 42
+output_dir: output          # override with env HCM_OUTPUT_DIR
+
+data:
+  start_date: "2023-07-01"
+  n_days: 900
+  n_properties: 3
+  n_outlets: 6
+
+split:
+  test_days: 90             # untouched final holdout
+  val_days: 60              # early stopping window before the holdout
+  cv_folds: 3               # rolling-origin folds that precede the holdout
+  fold_days: 60
+
+models:
+  xgboost:
+    num_boost_round: 800
+    early_stopping_rounds: 40
+    params:
+      learning_rate: 0.05
+      max_depth: 5
+      min_child_weight: 5
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_lambda: 2.0
+      max_delta_step: 0.7
+  lightgbm:
+    num_boost_round: 800
+    early_stopping_rounds: 40
+    params:
+      learning_rate: 0.05
+      num_leaves: 31
+      min_data_in_leaf: 50
+      feature_fraction: 0.8
+      bagging_fraction: 0.8
+      bagging_freq: 1
+      lambda_l2: 2.0
+  deep:
+    hidden_dim: 96
+    n_blocks: 3
+    dropout: 0.10
+    batch_size: 1024
+    epochs: 40
+    patience: 6
+    learning_rate: 0.003
+    weight_decay: 0.0001
+
+api:
+  host: 127.0.0.1
+  port: 5000
+  max_batch: 5000
+
+ui:
+  port: 8501
